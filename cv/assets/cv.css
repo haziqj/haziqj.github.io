@@ -1,0 +1,469 @@
+/*
+ * Style of the CV, printed with paged.js. Port of
+ * css/one-column-paged-academic.css of the old pagedown CV (haziqj/cv),
+ * itself based on the one-column pagedown CV of Ulrik Lyngs.
+ */
+
+/* ----- Page layout ------------------------------------------------------- */
+
+@page {
+  size: A4 portrait;
+  background: white;
+}
+
+:root {
+  --pagedjs-margin-right: 0.7in;
+  --pagedjs-margin-left: 0.7in;
+  --pagedjs-margin-top: 0.75in;
+  --pagedjs-margin-bottom: 0.5in;
+  --root-font-size: 10.5pt;
+  --viewer-pages-spacing: 12px;
+  --viewer-shadow-color: #313131;
+  --viewer-background-color: #dcdcdc;
+  /* The colours of the website. #666 is 5.7:1 on white. */
+  --my-darkgray: #666;
+  --ink: #1b1b1b;
+  --accent: #8a1c1c;
+  --rule: #d9d6cf;
+  --indentation: 14%;
+  /* The dates and the logo stand this far out into the left margin, so that
+     they have room and the text column stays put */
+  --date-outdent: 10pt;
+  /* Set to the build date by cv.qmd */
+  --last-updated: "";
+}
+
+/* paged.js viewer: grey desk, pages with a shadow. On a screen narrower
+   than a page, cv.js scales the pages down so that they fit its width. */
+
+@media screen {
+  /* No text inflation by mobile browsers: the pages are scaled as a whole */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--viewer-background-color);
+    margin: 0;
+    overflow-x: hidden;  /* the scaled pages keep their full layout width */
+  }
+  .pagedjs_pages {
+    max-width: var(--pagedjs-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .pagedjs_page {
+    box-shadow: 0 0 calc(0.66667 * var(--viewer-pages-spacing)) var(--viewer-shadow-color);
+    margin: var(--viewer-pages-spacing) 0;
+  }
+}
+
+/* Page number and date at the foot of every page */
+@page {
+  @top-left {
+    content: none;
+  }
+  @top-right {
+    content: none;
+  }
+  @bottom-right {
+    content: counter(page) var(--last-updated);
+  }
+}
+
+.pagedjs_margin-bottom-right {
+  text-align: left !important;
+  margin-left: var(--indentation);
+  color: var(--my-darkgray);
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  margin-bottom: 20px;
+}
+
+br.pageBreak {
+  page-break-after: always;
+}
+
+/* ----- Text -------------------------------------------------------------- */
+
+/* The fonts of the website (SIL OFL 1.1, see fonts/OFL.txt), so that the CV
+   looks the same on every system */
+/* Self-hosted subsets of Source Serif 4 and Source Sans 3 (SIL OFL), from Google Fonts. */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/SourceSans3-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/SourceSans3-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/SourceSerif4-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/SourceSerif4-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/SourceSerif4-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/SourceSerif4-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--serif);
+  color: var(--ink);
+}
+
+p,
+li {
+  font-size: var(--root-font-size);
+  line-height: 1.35;
+}
+
+/* Links are quiet, in ink with a grey underline, so that red is kept for
+   what should stand out: awards, upcoming talks, and the note numbers */
+a {
+  color: var(--ink);
+  text-decoration-color: #b4b3ae;
+  text-underline-offset: 0.12em;
+}
+
+/* Section headings in small capitals, as on the website, in the text column */
+h2 {
+  margin: 1.1em 0 0.5em var(--indentation);
+  font-size: 13.5pt;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+h3 {
+  margin: 0.8em 0 0.45em var(--indentation);
+  font-size: 11pt;
+  font-weight: 600;
+}
+
+/* Keep a heading with the first entry below it */
+h1,
+h2,
+h3 {
+  break-after: avoid;
+}
+
+/* Font Awesome icons as inline SVG, as wide as fa-fw */
+svg.icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  overflow: visible;
+}
+
+/* ----- Title and contact ------------------------------------------------- */
+
+/* The name starts at the text column, the contact details sit on the right */
+.title-and-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 0 0 1.2em var(--indentation);
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid var(--rule);
+}
+
+h1.title {
+  margin: 0;
+  font-size: 26pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.contact-info {
+  margin: 0;
+  text-align: right;
+  font-family: var(--sans);
+  font-size: 9.5pt;
+  line-height: 1.45;
+}
+
+.contact-info a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* ----- Logo and research interests --------------------------------------- */
+
+.research-interests {
+  display: grid;
+  grid-template-columns: var(--indentation) 1fr;
+}
+
+.research-interests .mylink {
+  margin-left: calc(-1 * var(--date-outdent));
+}
+
+.research-interests .mylink p {
+  margin: 0;
+}
+
+.logo {
+  display: block;
+  width: 92%;
+  height: auto;
+}
+
+/* No play button over the poster when a phone does not play the video */
+video.logo::-webkit-media-controls-start-playback-button {
+  display: none;
+}
+
+.cv-aside {
+  margin-top: 0.5em !important;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  line-height: 1.3;
+  color: var(--my-darkgray);
+}
+
+.cv-aside a {
+  color: var(--my-darkgray);
+}
+
+.interests p {
+  margin: 0 0 0.6em;
+}
+
+.interests p:first-child {
+  margin-top: 0;
+}
+
+/* Research interests sit in the text column, so no indentation of their own */
+h2.interests-heading {
+  margin-left: 0;
+}
+
+.interests-list {
+  columns: 2;
+  column-gap: 2em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interests-list li {
+  break-inside: avoid;
+  padding: 0 0 0.2em 0.9em;
+  text-indent: -0.9em;
+}
+
+.interests-list li::before {
+  content: "· ";
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ----- CV entries -------------------------------------------------------- */
+
+/* One entry: a year column, for research output a number column, then the
+   text. Never split across pages. */
+.cv-list {
+  margin: 0 0 0.4em;
+}
+
+.cv-row {
+  display: grid;
+  grid-template-columns: var(--indentation) 1fr;
+  /* The year, the number and the first line of the text share a baseline */
+  align-items: baseline;
+  break-inside: avoid;
+  padding-bottom: 0.55em;
+  font-size: var(--root-font-size);
+  line-height: 1.35;
+}
+
+.three-split .cv-row {
+  grid-template-columns: 7% 7% 1fr;
+}
+
+.cv-year {
+  margin-left: calc(-1 * var(--date-outdent));
+  padding-right: 6pt;
+}
+
+.cv-year,
+.cv-num {
+  color: var(--my-darkgray);
+  font-family: var(--sans);
+  font-size: 9pt;
+}
+
+.cv-entry-gray {
+  color: var(--my-darkgray);
+}
+
+.cv-entry-title {
+  font-weight: 600;
+}
+
+/* The text of a link with a note stays black. Its note number is red. */
+.cv-entries a.note-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.footnote-ref {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footnote-ref sup {
+  vertical-align: top;
+  margin-left: 1px;
+  font-family: var(--sans);
+  font-size: 0.7em;
+  font-weight: normal;
+}
+
+.review-note {
+  color: var(--my-darkgray);
+  font-family: var(--sans);
+  font-size: 0.72em;
+  font-variant: normal;
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+.conference-presentations-omitted {
+  margin-left: var(--indentation);
+  font-style: italic;
+}
+
+.conference-presentations-omitted p {
+  margin-top: 0;
+  color: var(--my-darkgray);
+}
+
+.publication-award {
+  color: var(--accent);
+}
+
+.upcoming {
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Version and downloads of a package, drawn like the old shields.io badges */
+.badge {
+  display: inline-flex;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  line-height: 1.5;
+  border-radius: 3px;
+  overflow: hidden;
+  vertical-align: 1px;
+}
+
+.badge span {
+  padding: 0 0.5em;
+  color: white;
+}
+
+.badge span:first-child {
+  background: #555;
+}
+
+/* Contrast of 5:1 for the white text */
+.badge span:last-child {
+  background: #4b7d00;
+}
+
+.mylink a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mylink-gray a {
+  color: var(--my-darkgray);
+  text-decoration: none;
+}
+
+/* ----- Colophon and links at the end ------------------------------------- */
+
+.colophon {
+  margin: 1.5em 0 0 var(--indentation);
+  font-family: var(--sans);
+  font-size: 8.5pt !important;
+  color: var(--my-darkgray);
+}
+
+.colophon a {
+  color: var(--my-darkgray) !important;
+}
+
+/* The numbered addresses behind the note numbers, small, in the text column */
+.link-notes {
+  margin: 0 0 0 var(--indentation);
+  padding-left: 2.2em;
+  font-family: var(--sans);
+}
+
+.link-notes li {
+  font-size: 7.8pt;
+  line-height: 1.22;
+  padding-left: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.link-notes li::marker {
+  color: var(--my-darkgray);
+}
+
+/* A printed URL breaks before a hyphen, never after it (see hooks.js) */
+.url-nobreak {
+  white-space: nowrap;
+}
+
+hr {
+  display: none;
+}

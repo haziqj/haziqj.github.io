@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.23">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Publications of Haziq Jamil: Bayesian structural equation models, INLA, pairwise likelihood, bias reduction, spatio-temporal models.">
+
+<title>References – Haziq Jamil</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./assets/img/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-076ecbd647e1f0418c5051713cd9b730.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-de28633a84d98f6c96361a415ea248f3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preload" href="assets/fonts/SourceSerif4-normal-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Haziq Jamil: news" href="https://haziqj.ml/news.xml">
+<script>
+// ----- Reveal buttons, copy buttons -----------------------------------------
+async function copyText(button, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "copied";
+  } catch (e) {
+    button.textContent = "select and copy";
+  }
+  setTimeout(() => (button.textContent = "copy"), 1500);
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-reveal]");
+  if (b) {
+    const el = document.getElementById(b.dataset.reveal);
+    if (!el) return;
+    el.hidden = !el.hidden;
+    b.setAttribute("aria-expanded", String(!el.hidden));
+  }
+  const c = e.target.closest("button.copy");
+  if (c) {
+    const target = c.nextElementSibling;
+    copyText(c, target.textContent.trim());
+  }
+  const t = e.target.closest("button.copy-text");
+  if (t) copyText(t, t.dataset.copy);
+});
+
+// ----- Figure video -------------------------------------------------------------
+// Readers who ask for reduced motion see the last frame (the poster) and can
+// start the video themselves.
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const v of document.querySelectorAll("video.figure-video")) {
+    v.removeAttribute("autoplay");
+    v.pause();
+    v.controls = true;
+  }
+});
+
+// ----- Email addresses --------------------------------------------------------
+// The HTML holds the address as "user [at] domain" with no mailto link, so that
+// harvesting bots do not find it. This joins it back into a working link and
+// fills the copy buttons that ask for it.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const a of document.querySelectorAll("a.email")) {
+    const address = a.dataset.user + "@" + a.dataset.domain;
+    a.href = "mailto:" + address;
+    a.textContent = address;
+    const b = a.nextElementSibling;
+    if (b && b.matches("button.copy-text")) b.dataset.copy = address;
+  }
+});
+
+// ----- Local citations ---------------------------------------------------------
+// A citation whose reference is listed on this page jumps to it, not to
+// publications.html.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const a of document.querySelectorAll("a.cite[data-ref]")) {
+    const id = a.dataset.ref;
+    if (document.querySelector(`ol.refs li#${CSS.escape(id)}`)) a.href = "#" + id;
+  }
+});
+
+// ----- Contents -------------------------------------------------------------------
+// Builds the table of contents of the home page from its section headings.
+// Where a printed contents would give page numbers, this one gives reading
+// times, counted from the words of each section at 230 words a minute.
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.getElementById("contents");
+  if (!nav) return;
+  const wpm = 230;
+  // Under a minute in steps of 10 s, otherwise in whole minutes
+  const readTime = (words) => {
+    const secs = (words / wpm) * 60;
+    return secs < 55 ? `${Math.max(10, Math.round(secs / 10) * 10)} s` : `${Math.round(secs / 60)} min`;
+  };
+  const sections = [...document.querySelectorAll("main section.level2")];
+  let total = 0;
+  const items = sections.map((sec) => {
+    const h = sec.querySelector("h2");
+    const num = h.querySelector(".header-section-number")?.textContent ??
+      h.querySelector(".appx-label")?.textContent.replace(/^Appendix\s+|\.$/g, "") ?? "";
+    const title = [...h.childNodes]
+      .filter((n) => !(n.classList && (n.classList.contains("header-section-number") ||
+        n.classList.contains("appx-label") || n.classList.contains("anchorjs-link"))))
+      .map((n) => n.textContent).join("").trim();
+    const words = (sec.innerText || "").split(/\s+/).filter(Boolean).length;
+    total += words;
+    return `<li><a href="#${sec.id}"><span class="contents-num">${num}</span>` +
+      `<span class="contents-title">${title}</span><span class="contents-leader"></span>` +
+      `<span class="contents-time">${readTime(words)}</span></a></li>`;
+  });
+  nav.innerHTML = `<p class="contents-head"><span class="label">Contents</span>` +
+    `<span class="contents-total">about ${Math.max(1, Math.round(total / wpm))} min in all</span></p>` +
+    `<ol>${items.join("")}</ol>`;
+});
+
+// ----- Citation previews ----------------------------------------------------
+// Hovering over or focusing an author-date citation (a.cite) shows its
+// reference. It is read from this page if the list is here, otherwise from
+// publications.html, fetched once. A failed fetch is tried again on the next
+// hover. Escape closes the preview.
+let refsDoc = null;
+let refsLoad = null;
+function loadRefs() {
+  refsLoad ??= fetch("publications.html")
+    .then((r) => {
+      if (!r.ok) throw new Error(`publications.html: ${r.status}`);
+      return r.text();
+    })
+    .then((html) => (refsDoc = new DOMParser().parseFromString(html, "text/html")))
+    .catch((err) => {
+      refsLoad = null;
+      throw err;
+    });
+  return refsLoad;
+}
+async function findRef(id) {
+  const sel = `ol.refs li#${CSS.escape(id)}`;
+  const here = document.querySelector(sel);
+  if (here) return here;
+  if (!refsDoc) await loadRefs();
+  return refsDoc.querySelector(sel);
+}
+
+let tip = null;  // the open preview
+let tipFor = null;  // the citation it belongs to
+let pending = 0;  // count of requests: a newer one cancels an older one
+let hideTimer = null;
+
+function hideTip() {
+  clearTimeout(hideTimer);
+  if (tipFor) tipFor.removeAttribute("aria-describedby");
+  if (tip) tip.remove();
+  tip = tipFor = null;
+}
+
+// Close after a short delay, so that the pointer can move into the preview
+function hideSoon() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => {
+    const keep = tip && (tip.matches(":hover") || tipFor.matches(":hover") || tipFor === document.activeElement);
+    if (!keep) hideTip();
+  }, 250);
+}
+
+function placeTip(a) {
+  const r = a.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
+  const vh = document.documentElement.clientHeight;
+  const left = Math.max(12, Math.min(r.left, vw - tip.offsetWidth - 12));
+  // Below the citation, or above it if it does not fit below
+  let top = r.bottom + 6;
+  if (top + tip.offsetHeight > vh - 6 && r.top - 6 - tip.offsetHeight >= 6) {
+    top = r.top - 6 - tip.offsetHeight;
+  }
+  tip.style.left = window.scrollX + left + "px";
+  tip.style.top = window.scrollY + top + "px";
+}
+
+async function showTip(a) {
+  if (a === tipFor) {
+    clearTimeout(hideTimer);
+    return;
+  }
+  const request = ++pending;
+  let li = null;
+  try {
+    li = await findRef(a.dataset.ref);
+  } catch (err) {
+    console.warn("Citation preview:", err);
+  }
+  // A newer request, or a pointer or focus that moved on, cancels this one
+  if (request !== pending || !li) return;
+  if (!a.matches(":hover") && a !== document.activeElement) return;
+  hideTip();
+  tip = document.createElement("div");
+  tip.className = "cite-tip";
+  tip.id = "cite-tip";
+  tip.setAttribute("role", "tooltip");
+  const clone = li.cloneNode(true);
+  clone.querySelectorAll(".reveal, button").forEach((n) => n.remove());
+  clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  tip.innerHTML = clone.innerHTML;
+  document.body.appendChild(tip);
+  tipFor = a;
+  a.setAttribute("aria-describedby", tip.id);
+  placeTip(a);
+}
+
+// Leaving a citation or the preview for anything but the other one
+function leave(e) {
+  const a = e.target.closest("a.cite");
+  const fromTip = tip && tip.contains(e.target);
+  if (!a && !fromTip) return;
+  const to = e.relatedTarget;
+  if (to && ((a && a.contains(to)) || (tip && tip.contains(to)))) return;
+  if (a && a !== tipFor) {
+    pending++;
+    return;
+  }
+  hideSoon();
+}
+
+document.addEventListener("mouseover", (e) => {
+  const a = e.target.closest("a.cite");
+  if (a) showTip(a);
+  else if (tip && tip.contains(e.target)) clearTimeout(hideTimer);
+});
+document.addEventListener("mouseout", leave);
+document.addEventListener("focusin", (e) => {
+  const a = e.target.closest("a.cite");
+  if (a) showTip(a);
+});
+document.addEventListener("focusout", leave);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && tip) {
+    pending++;
+    hideTip();
+  }
+});
+// Following a citation scrolls away from it
+document.addEventListener("click", (e) => {
+  if (e.target.closest("a.cite")) {
+    pending++;
+    hideTip();
+  }
+});
+
+// ----- Keyword filter on the References page --------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  const param = new URLSearchParams(location.search).get("kw");
+  const banner = document.querySelector(".kw-filter");
+  if (!param || !banner) return;
+  // The same slug as slug() in R/site.R, so that ?kw=INLA also works
+  const kw = param.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  let shown = 0;
+  document.querySelectorAll("ol.refs li").forEach((li) => {
+    const hit = (li.dataset.kw || "").split(" ").includes(kw);
+    li.hidden = !hit;
+    shown += hit;
+  });
+  document.querySelectorAll("section.level2").forEach((s) => {
+    s.hidden = !s.querySelector("ol.refs li:not([hidden])");
+  });
+  // Year links only for the years still shown
+  const jumps = document.querySelector("p.jumps");
+  if (jumps) {
+    const keep = [...jumps.querySelectorAll("a")].filter((a) => {
+      const s = document.getElementById(a.hash.slice(1));
+      return s && !s.hidden;
+    });
+    jumps.replaceChildren(...keep.flatMap((a, i) => (i ? [" · ", a] : [a])));
+    jumps.hidden = !keep.length;
+  }
+  let names = {};
+  try {
+    names = JSON.parse(banner.dataset.names || "{}");
+  } catch (err) {
+    console.warn("Keyword names:", err);
+  }
+  banner.querySelector("b").textContent = (names[kw] || kw.replace(/-/g, " ")) + ` (${shown})`;
+  banner.hidden = false;
+});
+</script>
+<link rel="canonical" href="https://haziqj.ml/publications.html">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="References – Haziq Jamil">
+<meta property="og:description" content="Publications of Haziq Jamil: Bayesian structural equation models, INLA, pairwise likelihood, bias reduction, spatio-temporal models.">
+<meta property="og:image" content="https://haziqj.ml/assets/img/og-card.png">
+<meta property="og:site_name" content="Haziq Jamil">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="References – Haziq Jamil">
+<meta name="twitter:description" content="Publications of Haziq Jamil: Bayesian structural equation models, INLA, pairwise likelihood, bias reduction, spatio-temporal models.">
+<meta name="twitter:image" content="https://haziqj.ml/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/img/logo.svg" alt="Haziq Jamil, home" class="navbar-logo light-content">
+    <img src="./assets/img/logo.svg" alt="Haziq Jamil, home" class="navbar-logo dark-content">
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./publications.html" aria-current="page"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./software.html"> 
+<span class="menu-text">Software</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./news.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./cv/index.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">References</h1>
+<p class="subtitle lead">All publications in APA 7 style, newest first.</p>
+</div>
+
+<div>
+  <div class="description">
+    Publications of Haziq Jamil: Bayesian structural equation models, INLA, pairwise likelihood, bias reduction, spatio-temporal models.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p class="jumps">
+<a href="#y2026">2026</a> · <a href="#y2025">2025</a> · <a href="#y2024">2024</a> · <a href="#y2023">2023</a> · <a href="#y2022">2022</a> · <a href="#y2021">2021</a> · <a href="#y2020">2020</a> · <a href="#y2019">2019</a> · <a href="#y2018">2018</a> · <a href="#y2010">2010</a>
+</p>
+<p class="kw-filter" hidden="" data-names="{&quot;latent-variable-models&quot;:&quot;latent variable models&quot;,&quot;structural-equation-models&quot;:&quot;structural equation models&quot;,&quot;bayesian-computation&quot;:&quot;Bayesian computation&quot;,&quot;inla&quot;:&quot;INLA&quot;,&quot;pairwise-likelihood&quot;:&quot;pairwise likelihood&quot;,&quot;spatio-temporal-models&quot;:&quot;spatio-temporal models&quot;}">
+Showing papers with keyword <b></b>. <a href="publications.html">Show all</a>.
+</p>
+<section id="y2026" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2026">2026</h2>
+<ol class="refs">
+<li id="alhyari-2026-loco" data-kw="latent-variable-models structural-equation-models bayesian-computation inla">
+<span class="apa">Alhyari, M., <b>Jamil, H.</b>, Montcho, H., &amp; Rue, H. (2026). <i>Deterministic leave-one-cluster-out cross-validation for multilevel Bayesian structural equation models</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2609.00670">https://doi.org/10.48550/arXiv.2609.00670</a></span> <span class="tags"><button type="button" class="tag" data-reveal="abs-alhyari-2026-loco" aria-expanded="false" aria-controls="abs-alhyari-2026-loco" aria-label="abstract of Alhyari et al., 2026">abstract</button><button type="button" class="tag" data-reveal="bib-alhyari-2026-loco" aria-expanded="false" aria-controls="bib-alhyari-2026-loco" aria-label="bib of Alhyari et al., 2026">bib</button></span>
+<div id="abs-alhyari-2026-loco" class="reveal" hidden="">
+<p>
+We introduce a closed-form, refit-free procedure for leave-one-cluster-out (LOCO) cross-validation in multilevel Gaussian Bayesian structural equation models (SEMs), together with predictive scoring of every nested submodel. Conditional independence of clusters given the parameters expresses the cluster-deleted posterior as a functional of the full posterior. The LOCO predictive density is then a harmonic mean of the cluster likelihood, computable from a single fit in INLAvaan, the integrated nested Laplace approximation package for Bayesian SEM. We evaluate the harmonic-mean expectation in closed form through a fully exponential Laplace approximation of the reciprocal cluster likelihood under a Gaussian posterior; candidate structural restrictions follow by Gaussian conditioning of the same Laplace summary. The resulting Taylor elpd (expected log predictive density) scores are fully deterministic, requiring neither refitting nor Monte Carlo sampling, so the variance pathology of the naive harmonic-mean estimator does not arise. A direct-sum decomposition of the compound-symmetric cluster covariance makes the cost independent of cluster size, orders of magnitude below brute-force refitting. We validate against brute-force refits and Markov chain Monte Carlo in simulation, and illustrate the procedure on school-safety climate in PISA 2022 and on 16 candidate structures linking personality and well-being in the MIDUS sibling sample.
+</p>
+</div>
+<div id="bib-alhyari-2026-loco" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Alhyari et al., 2026">
+copy
+</button>
+<pre>@misc{alhyari2026deterministic,
+  author = {Alhyari, Mohammad and Jamil, Haziq and Montcho, Hans and Rue, Håvard},
+  title = {Deterministic leave-one-cluster-out cross-validation for multilevel {Bayesian} structural equation models},
+  year = {2026},
+  eprint = {2609.00670},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2609.00670}
+}</pre>
+</div>
+</li>
+<li id="freni-sterrantino-2026-informative" data-kw="">
+<span class="apa">Freni-Sterrantino, A., van Niekerk, J., Krainski, E.&nbsp;T., Rustand, D., <b>Jamil, H.</b>, &amp; Rue, H. (2026). <i>Informative distance-based priors for correlation matrices centred on a target reference</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2607.18926">https://doi.org/10.48550/arXiv.2607.18926</a></span> <span class="tags"><a class="tag" href="https://arxiv.org/pdf/2607.18926" aria-label="pdf of Freni-Sterrantino et al., 2026">pdf</a><button type="button" class="tag" data-reveal="abs-freni-sterrantino-2026-informative" aria-expanded="false" aria-controls="abs-freni-sterrantino-2026-informative" aria-label="abstract of Freni-Sterrantino et al., 2026">abstract</button><button type="button" class="tag" data-reveal="bib-freni-sterrantino-2026-informative" aria-expanded="false" aria-controls="bib-freni-sterrantino-2026-informative" aria-label="bib of Freni-Sterrantino et al., 2026">bib</button></span>
+<div id="abs-freni-sterrantino-2026-informative" class="reveal" hidden="">
+<p>
+Specifying a prior over the space of correlation matrices is a persistent challenge in Bayesian analysis. The space is a curved manifold whose dimension grows quadratically with the number of variables, making substantive prior beliefs difficult to encode. We propose a distance-based prior that assigns mass decaying exponentially in the Fisher arc-length distance from a user-specified reference correlation matrix, enabling shrinkage toward any target correlation structure rather than being confined to the identity matrix. Formally, this is constructed as a Penalised Complexity prior, but its interpretation shifts accordingly: unless the chosen target represents a structurally simpler state, the shrinkage penalises deviation rather than complexity in the usual sense. To accommodate conditional independence constraints, we introduce a parameterisation that constructs the correlation matrix via the Cholesky factor of the inverse correlation matrix with respect to a user-supplied graph, thereby reducing the number of free parameters from one per variable pair to one per graph edge. The prior is proper for every positive value of its rate parameter, accommodates correlations of either sign under any graph structure, and reduces to a fully unstructured prior when the graph is complete. A direct sampling algorithm is provided, enabling prior predictive checks and sensitivity analysis, implemented within the graphpcor package.
+</p>
+</div>
+<div id="bib-freni-sterrantino-2026-informative" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Freni-Sterrantino et al., 2026">
+copy
+</button>
+<pre>@misc{frenisterrantino2026informative,
+  author = {Freni-Sterrantino, Anna and van Niekerk, Janet and Krainski, Elias Teixeira and Rustand, Denis and Jamil, Haziq and Rue, Håvard},
+  title = {Informative distance-based priors for correlation matrices centred on a target reference},
+  year = {2026},
+  eprint = {2607.18926},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2607.18926}
+}</pre>
+</div>
+</li>
+<li id="jamil-2026-approximate" data-kw="latent-variable-models structural-equation-models bayesian-computation inla">
+<span class="apa"><b>Jamil, H.</b>, &amp; Rue, H. (2026a). <i>Approximate Bayesian inference for structural equation models using integrated nested Laplace approximations</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2603.25690">https://doi.org/10.48550/arXiv.2603.25690</a></span> <span class="tags"><a class="tag" href="https://doi.org/10.48550/arXiv.2603.25690" aria-label="preprint of Jamil &amp; Rue, 2026a">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-2026-approximate" aria-expanded="false" aria-controls="abs-jamil-2026-approximate" aria-label="abstract of Jamil &amp; Rue, 2026a">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-2026-approximate" aria-expanded="false" aria-controls="bib-jamil-2026-approximate" aria-label="bib of Jamil &amp; Rue, 2026a">bib</button></span>
+<div id="abs-jamil-2026-approximate" class="reveal" hidden="">
+<p>
+Markov chain Monte Carlo (MCMC) methods remain the mainstay of Bayesian estimation of structural equation models (SEM), though they often incur a high computational cost. We present a bespoke approximate Bayesian approach to SEM, drawing on ideas from the integrated nested Laplace approximation (INLA; Rue et al., 2009, J. R. Stat. Soc., B: Stat. Methodol.) framework. After analytically integrating out the latent variables, we implement a simplified Laplace approximation that profiles the posterior using an efficient gradient-based volume correction, allowing for parametric skew-normal estimation of the marginals. A variational Bayes correction further refines the centre of the joint Gaussian approximation; marginal profiling implicitly recovers the same location correction to leading order. Essential quantities, including factor scores and model-fit indices, are obtained via a Gaussian copula sampling scheme. On a benchmark SEM, inference completes in seconds with close agreement to MCMC. A simulation study stresses the approximation along sample size, identification, boundary proximity, and model dimension. Accuracy remains high across the examined sample sizes and model dimensions, with degradation concentrated in weakly identified settings and in the lower tails of variances near the zero boundary.
+</p>
+</div>
+<div id="bib-jamil-2026-approximate" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil &amp; Rue, 2026a">
+copy
+</button>
+<pre>@misc{jamil2026approximate,
+  author = {Jamil, Haziq and Rue, Håvard},
+  title = {Approximate {Bayesian} inference for structural equation models using integrated nested {Laplace} approximations},
+  year = {2026},
+  eprint = {2603.25690},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2603.25690}
+}</pre>
+</div>
+</li>
+<li id="jamil-2026-inlavaan" data-kw="latent-variable-models structural-equation-models bayesian-computation inla">
+<span class="apa"><b>Jamil, H.</b>, &amp; Rue, H. (2026b). <i>Implementation and workflows for INLA-based approximate Bayesian structural equation modelling</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2604.00671">https://doi.org/10.48550/arXiv.2604.00671</a></span> <span class="tags"><a class="tag" href="https://doi.org/10.48550/arXiv.2604.00671" aria-label="preprint of Jamil &amp; Rue, 2026b">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-2026-inlavaan" aria-expanded="false" aria-controls="abs-jamil-2026-inlavaan" aria-label="abstract of Jamil &amp; Rue, 2026b">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-2026-inlavaan" aria-expanded="false" aria-controls="bib-jamil-2026-inlavaan" aria-label="bib of Jamil &amp; Rue, 2026b">bib</button></span>
+<div id="abs-jamil-2026-inlavaan" class="reveal" hidden="">
+<p>
+Bayesian structural equation modelling (BSEM) offers many advantages such as principled uncertainty quantification, small-sample regularisation, and flexible model specification. However, the Markov chain Monte Carlo (MCMC) methods on which it relies can be slow for the iterative cycle of specification, criticism, and refinement that careful psychometric practice demands. We present INLAvaan, an R package for fast, approximate Bayesian SEM built around the Integrated Nested Laplace Approximation (INLA) framework for structural equation models developed by Jamil and Rue (2026, arXiv:2603.25690). This paper serves as a companion manuscript that describes the architectural decisions and computational strategies underlying the package. Two substantive applications – a 256-parameter bifactor circumplex model and a multilevel mediation model with full-information missing-data handling – demonstrate how INLAvaan makes the iterative Bayesian workflow feasible in applied psychometric work.
+</p>
+</div>
+<div id="bib-jamil-2026-inlavaan" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil &amp; Rue, 2026b">
+copy
+</button>
+<pre>@misc{jamil2026implementation,
+  author = {Jamil, Haziq and Rue, Håvard},
+  title = {Implementation and workflows for {INLA-based} approximate {Bayesian} structural equation modelling},
+  year = {2026},
+  eprint = {2604.00671},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2604.00671}
+}</pre>
+</div>
+</li>
+<li id="jamil-biasreducing-2025" data-kw="latent-variable-models structural-equation-models">
+<span class="apa"><b>Jamil, H.</b>, Rosseel, Y., Kemp, O., &amp; Kosmidis, I. (2026). Bias-reduced estimation of structural equation models. <i>Structural Equation Modeling: A Multidisciplinary Journal</i>, <i>33</i>(3), 376–392. <a href="https://doi.org/10.1080/10705511.2025.2610462">https://doi.org/10.1080/10705511.2025.2610462</a></span> <span class="tags"><a class="tag" href="https://doi.org/10.48550/arXiv.2509.25419" aria-label="preprint of Jamil et al., 2026">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-biasreducing-2025" aria-expanded="false" aria-controls="abs-jamil-biasreducing-2025" aria-label="abstract of Jamil et al., 2026">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-biasreducing-2025" aria-expanded="false" aria-controls="bib-jamil-biasreducing-2025" aria-label="bib of Jamil et al., 2026">bib</button></span>
+<div id="abs-jamil-biasreducing-2025" class="reveal" hidden="">
+<p>
+Finite-sample bias is a pervasive challenge in the estimation of structural equation models (SEMs), especially when sample sizes are small or measurement reliability is low. A range of methods have been proposed to improve finite-sample bias in the SEM literature, ranging from analytic bias corrections to resampling-based techniques, with each carrying trade-offs in scope, computational burden, and statistical performance. We apply the reduced-bias M-estimation framework (RBM, Kosmidis &amp; Lunardon, 2024, J. R. Stat. Soc. Series B Stat. Methodol.) to SEMs. The RBM framework is attractive as it requires only first- and second-order derivatives of the log-likelihood, which renders it both straightforward to implement, and computationally more efficient compared to resampling-based alternatives such as bootstrap and jackknife. It is also robust to departures from modelling assumptions. Through extensive simulations studies under a range of experimental conditions, we illustrate that RBM estimators consistently reduce mean bias in the estimation of SEMs without inflating mean squared error. They also deliver improvements in both median bias and inference relative to maximum likelihood estimators, while maintaining robustness under non-normality. Our findings suggest that RBM offers a promising, practical, and broadly applicable tool for mitigating bias in the estimation of SEMs, particularly in small-sample research contexts.
+</p>
+</div>
+<div id="bib-jamil-biasreducing-2025" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil et al., 2026">
+copy
+</button>
+<pre>@article{jamil2026biasreduced,
+  author = {Jamil, Haziq and Rosseel, Yves and Kemp, Oliver and Kosmidis, Ioannis},
+  title = {Bias-reduced estimation of structural equation models},
+  journal = {Structural Equation Modeling: A Multidisciplinary Journal},
+  year = {2026},
+  volume = {33},
+  number = {3},
+  pages = {376--392},
+  doi = {10.1080/10705511.2025.2610462}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2025" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2025">2025</h2>
+<ol class="refs">
+<li id="kinasih-2025-bayesian" data-kw="">
+<span class="apa">Kinasih, I.&nbsp;P., <b>Jamil, H.</b>, &amp; Leong, E. (2025a). <i>A Bayesian factor analytic approach for handling missing data in spatial regressions models</i> [Preprint]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.30776.61448">https://doi.org/10.13140/RG.2.2.30776.61448</a></span> <span class="tags"><button type="button" class="tag" data-reveal="bib-kinasih-2025-bayesian" aria-expanded="false" aria-controls="bib-kinasih-2025-bayesian" aria-label="bib of Kinasih et al., 2025a">bib</button></span>
+<div id="bib-kinasih-2025-bayesian" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Kinasih et al., 2025a">
+copy
+</button>
+<pre>@misc{kinasih2025a,
+  author = {Kinasih, Indira Puteri and Jamil, Haziq and Leong, Elvynna},
+  title = {A {Bayesian} factor analytic approach for handling missing data in spatial regressions models},
+  howpublished = {ResearchGate},
+  year = {2025},
+  doi = {10.13140/RG.2.2.30776.61448}
+}</pre>
+</div>
+</li>
+<li id="jamil-leveraging-2025" data-kw="spatio-temporal-models">
+<span class="apa"><b>Jamil, H.</b>, Usop, F., &amp; Ramli, H.&nbsp;M. (2025). Leveraging sparse Gaussian processes for property price modelling and sustainable urban planning. In S.&nbsp;A. Abdul Karim &amp; A. Baharum (Eds.), <i>Intelligent systems of computing and informatics in sustainable urban development</i> (pp.&nbsp;10–24). CRC Press. <a href="https://doi.org/10.1201/9781003518396-2">https://doi.org/10.1201/9781003518396-2</a></span> <span class="tags"><a class="tag" href="https://haziqj.ml/sgp-urban/" aria-label="preprint of Jamil, Usop, &amp; Ramli, 2025">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-leveraging-2025" aria-expanded="false" aria-controls="abs-jamil-leveraging-2025" aria-label="abstract of Jamil, Usop, &amp; Ramli, 2025">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-leveraging-2025" aria-expanded="false" aria-controls="bib-jamil-leveraging-2025" aria-label="bib of Jamil, Usop, &amp; Ramli, 2025">bib</button></span>
+<div id="abs-jamil-leveraging-2025" class="reveal" hidden="">
+<p>
+This paper introduces Sparse Gaussian Processes (SGP) as an efficient solution to the computational limitations of traditional Gaussian Process Regression (GPR) in large datasets, crucial for modeling property prices. By incorporating a smaller set of inducing variables, SGPs reduce computational complexity from to and minimize storage needs, making them practical for extensive real-world applications. We apply SGPs to model property prices in Brunei, focusing on scenario analysis to evaluate different urban planning strategies’ impacts on property values. This approach aids in informed decision-making for sustainable urban development, aligning with the United Nations Sustainable Development Goal 11 (SDG 11) to foster inclusive, safe, resilient, and sustainable cities. Our findings underscore the potential of SGPs in spatial data analysis, providing a foundation for policymakers to integrate economic and environmental considerations into urban planning.
+</p>
+</div>
+<div id="bib-jamil-leveraging-2025" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil, Usop, &amp; Ramli, 2025">
+copy
+</button>
+<pre>@incollection{jamil2025leveraging,
+  author = {Jamil, Haziq and Usop, Fatin and Ramli, Huda Mohd},
+  editor = {Abdul Karim, Samsul Ariffin and Baharum, Aslina},
+  title = {Leveraging sparse {Gaussian} processes for property price modelling and sustainable urban planning},
+  booktitle = {Intelligent systems of computing and informatics in sustainable urban development},
+  publisher = {CRC Press},
+  year = {2025},
+  pages = {10--24},
+  doi = {10.1201/9781003518396-2}
+}</pre>
+</div>
+</li>
+<li id="kinasih-conditionally-2025" data-kw="bayesian-computation spatio-temporal-models">
+<span class="apa">Kinasih, I.&nbsp;P., <b>Jamil, H.</b>, &amp; Leong, E. (2025b). Conditionally autoregressive models for house price data: Insights from a comparative simulation study. <i>Journal of Statistical Theory and Applications</i>, <i>24</i>(3), 636–662. <a href="https://doi.org/10.1007/s44199-025-00122-1">https://doi.org/10.1007/s44199-025-00122-1</a></span> <span class="tags"><a class="tag" href="https://indiraputeri-phd.github.io/CAR_simcomp/" aria-label="preprint of Kinasih et al., 2025b">preprint</a><button type="button" class="tag" data-reveal="abs-kinasih-conditionally-2025" aria-expanded="false" aria-controls="abs-kinasih-conditionally-2025" aria-label="abstract of Kinasih et al., 2025b">abstract</button><button type="button" class="tag" data-reveal="bib-kinasih-conditionally-2025" aria-expanded="false" aria-controls="bib-kinasih-conditionally-2025" aria-label="bib of Kinasih et al., 2025b">bib</button></span>
+<div id="abs-kinasih-conditionally-2025" class="reveal" hidden="">
+<p>
+The modelling of property prices has been extensively studied in econometrics, with widely used approaches including generalised linear regression and geo- graphically weighted regression. These models commonly address local spatial correlations observed in property price data. However, despite its potential to capture spatial effects, the Conditional Autoregressive (CAR) model remains underutilised for this purpose. This study examines the robustness and predictive power of the CAR model, comparing it with established spatial models across three different datasets generation. An illustrative case study on Lombok house price data is also included. Simulation results showed that the CAR model demon- strates a distinct advantage, achieving lower bias and variability compared to other spatial regression models, effectively capturing neighbourhood-based spa- tial relationships, and exhibiting strong predictive power across various scenarios. In the Lombok case study, the CAR model outperformed other models, providing more precise estimates for property-related factors such as land size and built- up area. The results confirm that CAR’s spatial framework enables a nuanced analysis of property values across regions, enhancing accuracy in predictive mod- els. This study also reveals the distinct strengths and limitations of each model, offering insights into their predictive accuracy and applicability across diverse real estate contexts.
+</p>
+</div>
+<div id="bib-kinasih-conditionally-2025" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Kinasih et al., 2025b">
+copy
+</button>
+<pre>@article{kinasih2025conditionally,
+  author = {Kinasih, Indira Puteri and Jamil, Haziq and Leong, Elvynna},
+  title = {Conditionally autoregressive models for house price data: {Insights} from a comparative simulation study},
+  journal = {Journal of Statistical Theory and Applications},
+  year = {2025},
+  volume = {24},
+  number = {3},
+  pages = {636--662},
+  doi = {10.1007/s44199-025-00122-1}
+}</pre>
+</div>
+</li>
+<li id="jamil-archives-2025" data-kw="spatio-temporal-models">
+<span class="apa"><b>Jamil, H.</b>, Noorosmawie, A.&nbsp;B., Rabu, H.&nbsp;W., &amp; Abdul Razak, L. (2025). From archives to AI: Residential property data across three decades in Brunei Darussalam. <i>Data in Brief</i>, <i>60</i>, Article 111505. <a href="https://doi.org/10.1016/j.dib.2025.111505">https://doi.org/10.1016/j.dib.2025.111505</a></span> <span class="tags"><a class="tag" href="https://www.sciencedirect.com/science/article/pii/S2352340925002379/pdfft?md5=05c934e07e19813e00c440cc2d063d1e&amp;pid=1-s2.0-S2352340925002379-main.pdf" aria-label="pdf of Jamil, Noorosmawie, et al., 2025">pdf</a><a class="tag" href="https://bruneiverse.github.io/house-data/" aria-label="preprint of Jamil, Noorosmawie, et al., 2025">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-archives-2025" aria-expanded="false" aria-controls="abs-jamil-archives-2025" aria-label="abstract of Jamil, Noorosmawie, et al., 2025">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-archives-2025" aria-expanded="false" aria-controls="bib-jamil-archives-2025" aria-label="bib of Jamil, Noorosmawie, et al., 2025">bib</button></span>
+<div id="abs-jamil-archives-2025" class="reveal" hidden="">
+<p>
+This article introduces the first publicly available data set for analysing the Brunei housing market, covering more than 30,000 property listings from 1993 to early 2025. The data set, curated from property advertisements in newspapers and online platforms, includes key attributes such as price, location, property type, and physical characteristics, enriched with area-level spatial information. Comprehensive and historical, it complements the Brunei Darussalam Central Bank’s Residential Property Price Index (RPPI), addressing the limitations of restricted access to raw RPPI data and its relatively short timeline since its inception in 2015. Data collection involved manual transcription from archival sources and automated web scraping using programmatic techniques, supported by innovative processing with Large Language Models (LLMs) to codify unstructured text. The data set enables spatial and temporal analysis, with potential applications in economics, urban planning, and real estate research. Although listing prices are only a proxy for market values and may deviate from actual sale prices due to negotiation dynamics and other factors, this data set still provides a valuable resource for quantitative analyses of housing market trends and for informing policy decisions.
+</p>
+</div>
+<div id="bib-jamil-archives-2025" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil, Noorosmawie, et al., 2025">
+copy
+</button>
+<pre>@article{jamil2025from,
+  author = {Jamil, Haziq and Noorosmawie, Amira Barizah and Rabu, Hafeezul Waezz and Abdul Razak, Lutfi},
+  title = {From archives to {AI:} {Residential} property data across three decades in {Brunei} {Darussalam}},
+  journal = {Data in Brief},
+  year = {2025},
+  volume = {60},
+  pages = {111505},
+  doi = {10.1016/j.dib.2025.111505}
+}</pre>
+</div>
+</li>
+<li id="jamil-spatiotemporal-2025" data-kw="bayesian-computation spatio-temporal-models">
+<span class="apa"><b>Jamil, H.</b> (2025). A spatio-temporal analysis of house prices in Brunei Darussalam. <i>Quality &amp; Quantity</i>, <i>59</i>(6), 5089–5120. <a href="https://doi.org/10.1007/s11135-025-02164-0">https://doi.org/10.1007/s11135-025-02164-0</a></span> <span class="tags"><a class="tag" href="https://haziqj.ml/house-price/papers/jamil2025spatio/manuscript/" aria-label="preprint of Jamil, 2025">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-spatiotemporal-2025" aria-expanded="false" aria-controls="abs-jamil-spatiotemporal-2025" aria-label="abstract of Jamil, 2025">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-spatiotemporal-2025" aria-expanded="false" aria-controls="bib-jamil-spatiotemporal-2025" aria-label="bib of Jamil, 2025">bib</button></span>
+<div id="abs-jamil-spatiotemporal-2025" class="reveal" hidden="">
+<p>
+This paper presents the first spatio-temporal analysis of property prices in Brunei Darussalam, a small, resource-rich economy with distinct housing market characteristics. Despite global interest in quantitative housing market analyses, Brunei’s market remains underexplored, with prior studies predominantly qualitative. Addressing this gap, <span class="math inline">\(N=3,763\)</span> residential transactions from 2015 to 2023 were analysed using Conditional Autoregressive (CAR) priors to model spatial dependencies and temporal trends in house prices accounting for other price determinants. Emerging Hotspot Analysis was then employed to classify price clustering across time. Key findings revealed significant spatial autocorrelation (<span class="math inline">\(\rho=0.43\)</span>) and temporal persistence best modeled by an autoregressive structure of order two, indicating that market reactions to changes can extend up to six months. The results demonstrate the critical role of spatial and temporal factors in shaping property prices, providing actionable insights for policy interventions and real estate market analysis, particularly in addressing disparities between urban and rural housing markets.
+</p>
+</div>
+<div id="bib-jamil-spatiotemporal-2025" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil, 2025">
+copy
+</button>
+<pre>@article{jamil2025a,
+  author = {Jamil, Haziq},
+  title = {A spatio-temporal analysis of house prices in {Brunei} {Darussalam}},
+  journal = {Quality &amp; Quantity},
+  year = {2025},
+  volume = {59},
+  number = {6},
+  pages = {5089--5120},
+  doi = {10.1007/s11135-025-02164-0}
+}</pre>
+</div>
+</li>
+<li id="jamil-pairwise-2024" data-kw="latent-variable-models pairwise-likelihood">
+<span class="apa"><b>Jamil, H.</b>, Moustaki, I., &amp; Skinner, C. (2025). Pairwise likelihood estimation and limited-information goodness-of-fit test statistics for binary factor analysis models under complex survey sampling. <i>British Journal of Mathematical and Statistical Psychology</i>, <i>78</i>(1), 258–285. <a href="https://doi.org/10.1111/bmsp.12358">https://doi.org/10.1111/bmsp.12358</a></span> <span class="tags"><a class="tag" href="https://arxiv.org/abs/2311.02543" aria-label="preprint of Jamil, Moustaki, &amp; Skinner, 2025">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-pairwise-2024" aria-expanded="false" aria-controls="abs-jamil-pairwise-2024" aria-label="abstract of Jamil, Moustaki, &amp; Skinner, 2025">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-pairwise-2024" aria-expanded="false" aria-controls="bib-jamil-pairwise-2024" aria-label="bib of Jamil, Moustaki, &amp; Skinner, 2025">bib</button></span>
+<div id="abs-jamil-pairwise-2024" class="reveal" hidden="">
+<p>
+This paper discusses estimation and limited information goodness-of-fit test statistics in factor models for binary data using pairwise likelihood estimation and sampling weights. The paper extends the applicability of pairwise likelihood estimation for factor models with binary data to accommodate complex sampling designs. Additionally, it introduces two key limited information test statistics: the Pearson chi-squared test and the Wald test. To enhance computational efficiency, the paper introduces modifications to both test statistics. The performance of the estimation and the proposed test statistics under simple random sampling and unequal probability sampling is evaluated using simulated data.
+</p>
+</div>
+<div id="bib-jamil-pairwise-2024" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil, Moustaki, &amp; Skinner, 2025">
+copy
+</button>
+<pre>@article{jamil2025pairwise,
+  author = {Jamil, Haziq and Moustaki, Irini and Skinner, Chris},
+  title = {Pairwise likelihood estimation and limited-information goodness-of-fit test statistics for binary factor analysis models under complex survey sampling},
+  journal = {British Journal of Mathematical and Statistical Psychology},
+  year = {2025},
+  volume = {78},
+  number = {1},
+  pages = {258--285},
+  doi = {10.1111/bmsp.12358}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2024" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2024">2024</h2>
+<ol class="refs">
+<li id="noorashid-2024-foreign" data-kw="">
+<span class="apa">Noorashid, N., &amp; <b>Jamil, H.</b> (2024). An exploratory investigation on foreign language anxiety among English for Islamic Education learners in Brunei Darussalam. <i>Electronic Journal of Foreign Language Teaching</i>, <i>21</i>(2), 211–234. <a href="https://doi.org/10.56040/nnhj2123">https://doi.org/10.56040/nnhj2123</a></span> <span class="tags"><button type="button" class="tag" data-reveal="bib-noorashid-2024-foreign" aria-expanded="false" aria-controls="bib-noorashid-2024-foreign" aria-label="bib of Noorashid &amp; Jamil, 2024">bib</button></span>
+<div id="bib-noorashid-2024-foreign" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Noorashid &amp; Jamil, 2024">
+copy
+</button>
+<pre>@article{noorashid2024an,
+  author = {Noorashid, Najib and Jamil, Haziq},
+  title = {An exploratory investigation on foreign language anxiety among {English} for {Islamic} {Education} learners in {Brunei} {Darussalam}},
+  journal = {Electronic Journal of Foreign Language Teaching},
+  year = {2024},
+  volume = {21},
+  number = {2},
+  pages = {211--234},
+  doi = {10.56040/nnhj2123}
+}</pre>
+</div>
+</li>
+<li id="hayat-2024-optimization" data-kw="">
+<span class="apa">Hayat, S., Arfan, A., Khan, A., <b>Jamil, H.</b>, &amp; Alenazi, M.&nbsp;J.&nbsp;F. (2024). An optimization problem for computing predictive potential of general sum/product-connectivity topological indices of physicochemical properties of benzenoid hydrocarbons. <i>Axioms</i>, <i>13</i>(6), Article 342. <a href="https://doi.org/10.3390/axioms13060342">https://doi.org/10.3390/axioms13060342</a></span> <span class="tags"><button type="button" class="tag" data-reveal="bib-hayat-2024-optimization" aria-expanded="false" aria-controls="bib-hayat-2024-optimization" aria-label="bib of Hayat et al., 2024">bib</button></span>
+<div id="bib-hayat-2024-optimization" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Hayat et al., 2024">
+copy
+</button>
+<pre>@article{hayat2024an,
+  author = {Hayat, Sakander and Arfan, Azri and Khan, Asad and Jamil, Haziq and Alenazi, Mohammed J. F.},
+  title = {An optimization problem for computing predictive potential of general sum/product-connectivity topological indices of physicochemical properties of benzenoid hydrocarbons},
+  journal = {Axioms},
+  year = {2024},
+  volume = {13},
+  number = {6},
+  pages = {342},
+  doi = {10.3390/axioms13060342}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2023" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2023">2023</h2>
+<ol class="refs">
+<li id="onifade-2023-monitoring" data-kw="">
+<span class="apa">Onifade, O., Shamsuddin, N., Lai, D.&nbsp;T.&nbsp;C., <b>Jamil, H.</b>, &amp; Gödeke, S.&nbsp;H. (2023). Importance of baseline assessments: Monitoring of Brunei River’s water quality. <i>H2Open Journal</i>, <i>6</i>(4), 518–534. <a href="https://doi.org/10.2166/h2oj.2023.168">https://doi.org/10.2166/h2oj.2023.168</a></span> <span class="tags"><button type="button" class="tag" data-reveal="abs-onifade-2023-monitoring" aria-expanded="false" aria-controls="abs-onifade-2023-monitoring" aria-label="abstract of Onifade et al., 2023">abstract</button><button type="button" class="tag" data-reveal="bib-onifade-2023-monitoring" aria-expanded="false" aria-controls="bib-onifade-2023-monitoring" aria-label="bib of Onifade et al., 2023">bib</button></span>
+<div id="abs-onifade-2023-monitoring" class="reveal" hidden="">
+<p>
+Having accurate and reliable baseline data is crucial to assess the environmental changes for an ecosystem. In this study, we illustrated the changes, pollution status, and significant causes of pollution for Brunei Darussalam’s iconic Sungai Brunei (Brunei River). Eleven parameters (pH, temperature, ORP, DO, BOD, conductivity, TDS, salinity, turbidity, ammonia-nitrogen, and total coliform) were analyzed from eight monitoring sites in 1984, 2019, 2020, and 2021. Box-plots was used for comparative study between 1984 and 2019+ data while Krustal-Wallis, HCA, and PCA tests were performed on data from recent years (2019+) respectively. The box-plot analysis showed that pollution levels in 2019, 2020, and 2021 increased compared to 1984 values, especially for total coliform bacteria. This is concerning because guideline values for fishing have now been exceeded. Krustal-Wallis tests were performed to determine if there was a statistically significant difference among monitoring locations in the 2019+ years or not. Hierarchical cluster analysis (HCA) pointed out that upstream stations Q and J are very polluted while principal component analysis (PCA) identified hydrological processes (such as runoff from the mangrove area) and anthropogenic activities as possible sources of pollution in the Brunei River. This baseline assessment is one of several steps in developing a decision support system to assist Brunei’s authorities in managing river basins and estuaries and drafting policies to manage river water quality.
+</p>
+</div>
+<div id="bib-onifade-2023-monitoring" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Onifade et al., 2023">
+copy
+</button>
+<pre>@article{onifade2023importance,
+  author = {Onifade, Oluwakemisola and Shamsuddin, Norazanita and Lai, Daphne Teck Ching and Jamil, Haziq and Gödeke, Stefan Herwig},
+  title = {Importance of baseline assessments: {Monitoring} of {Brunei} {River's} water quality},
+  journal = {H2Open Journal},
+  year = {2023},
+  volume = {6},
+  number = {4},
+  pages = {518--534},
+  doi = {10.2166/h2oj.2023.168}
+}</pre>
+</div>
+</li>
+<li id="hayat-2023-extremal" data-kw="">
+<span class="apa">Hayat, S., Khan, M.&nbsp;A., Khan, A., <b>Jamil, H.</b>, &amp; Malik, M.&nbsp;Y.&nbsp;H. (2023). Extremal hyper-Zagreb index of trees of given segments with applications to regression modeling in QSPR studies. <i>Alexandria Engineering Journal</i>, <i>80</i>, 259–268. <a href="https://doi.org/10.1016/j.aej.2023.08.051">https://doi.org/10.1016/j.aej.2023.08.051</a></span> <span class="tags"><button type="button" class="tag" data-reveal="bib-hayat-2023-extremal" aria-expanded="false" aria-controls="bib-hayat-2023-extremal" aria-label="bib of Hayat, Khan, et al., 2023">bib</button></span>
+<div id="bib-hayat-2023-extremal" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Hayat, Khan, et al., 2023">
+copy
+</button>
+<pre>@article{hayat2023extremal,
+  author = {Hayat, Sakander and Khan, Muhammad Adil and Khan, Asad and Jamil, Haziq and Malik, Muhammad Yasir Hayat},
+  title = {Extremal {hyper-Zagreb} index of trees of given segments with applications to regression modeling in {QSPR} studies},
+  journal = {Alexandria Engineering Journal},
+  year = {2023},
+  volume = {80},
+  pages = {259--268},
+  doi = {10.1016/j.aej.2023.08.051}
+}</pre>
+</div>
+</li>
+<li id="hayat-2023-statistical" data-kw="">
+<span class="apa">Hayat, S., Suhaili, N., &amp; <b>Jamil, H.</b> (2023). Statistical significance of valency-based topological descriptors for correlating thermodynamic properties of benzenoid hydrocarbons with applications. <i>Computational and Theoretical Chemistry</i>, <i>1227</i>, Article 114259. <a href="https://doi.org/10.1016/j.comptc.2023.114259">https://doi.org/10.1016/j.comptc.2023.114259</a></span> <span class="tags"><button type="button" class="tag" data-reveal="bib-hayat-2023-statistical" aria-expanded="false" aria-controls="bib-hayat-2023-statistical" aria-label="bib of Hayat, Suhaili, &amp; Jamil, 2023">bib</button></span>
+<div id="bib-hayat-2023-statistical" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Hayat, Suhaili, &amp; Jamil, 2023">
+copy
+</button>
+<pre>@article{hayat2023statistical,
+  author = {Hayat, Sakander and Suhaili, Nurin and Jamil, Haziq},
+  title = {Statistical significance of valency-based topological descriptors for correlating thermodynamic properties of benzenoid hydrocarbons with applications},
+  journal = {Computational and Theoretical Chemistry},
+  year = {2023},
+  volume = {1227},
+  pages = {114259},
+  doi = {10.1016/j.comptc.2023.114259}
+}</pre>
+</div>
+</li>
+<li id="arshad-2023-domination" data-kw="">
+<span class="apa">Arshad, M., Hayat, S., &amp; <b>Jamil, H.</b> (2023). The domination number of the king’s graph. <i>Computational and Applied Mathematics</i>, <i>42</i>(6), Article 251. <a href="https://doi.org/10.1007/s40314-023-02386-8">https://doi.org/10.1007/s40314-023-02386-8</a></span> <span class="tags"><button type="button" class="tag" data-reveal="bib-arshad-2023-domination" aria-expanded="false" aria-controls="bib-arshad-2023-domination" aria-label="bib of Arshad et al., 2023">bib</button></span>
+<div id="bib-arshad-2023-domination" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Arshad et al., 2023">
+copy
+</button>
+<pre>@article{arshad2023the,
+  author = {Arshad, Muhammad and Hayat, Sakander and Jamil, Haziq},
+  title = {The domination number of the king's graph},
+  journal = {Computational and Applied Mathematics},
+  year = {2023},
+  volume = {42},
+  number = {6},
+  pages = {251},
+  doi = {10.1007/s40314-023-02386-8}
+}</pre>
+</div>
+</li>
+<li id="bergsma-interaction-2023" data-kw="bayesian-computation">
+<span class="apa">Bergsma, W., &amp; <b>Jamil, H.</b> (2023). <i>Additive interaction modelling using I-priors</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2007.15766">https://doi.org/10.48550/arXiv.2007.15766</a></span> <span class="tags"><a class="tag" href="https://arxiv.org/pdf/2007.15766v4" aria-label="pdf of Bergsma &amp; Jamil, 2023">pdf</a><button type="button" class="tag" data-reveal="abs-bergsma-interaction-2023" aria-expanded="false" aria-controls="abs-bergsma-interaction-2023" aria-label="abstract of Bergsma &amp; Jamil, 2023">abstract</button><button type="button" class="tag" data-reveal="bib-bergsma-interaction-2023" aria-expanded="false" aria-controls="bib-bergsma-interaction-2023" aria-label="bib of Bergsma &amp; Jamil, 2023">bib</button></span>
+<div id="abs-bergsma-interaction-2023" class="reveal" hidden="">
+<p>
+</p><p>Additive regression models with interactions have been considered extensively in the literature, using estimation methods such as splines or Gaussian process regression. At least two difficulties have hampered their application: (i) estimating the models can be difficult due to potentially many tuning (or smoothing) parameters, and (ii) model selection may be difficult due to a lack of adequate criteria. In this paper, we attempt to address these issues with a novel approach to estimating and selecting additive models with and without interaction effects.</p>
+<p>Firstly, we extend the I-prior methodology (Bergsma, 2020) to multiple covariates, each of which may be multidimensional. For this purpose, we define a class of hierarchical interaction models assuming the regression function lies in a reproducing kernel Krein space (RKKS), and derive the (possibly indefinite) reproducing kernel for the models. The I-prior is an objective prior for a statistical parameter based on its Fisher information. In the present case, the I-prior for the regression function is Gaussian with covariance kernel proportional to its (positive definite) Fisher information, with support a subset of the assumed RKKS, i.e., the I-prior is proper. The I-prior methodology has some theoretical and practical advantages over competing methods such as Gaussian process regression and Tikhonov regularization. A practical (computational) advantage is that it permits an EM algorithm with simple E and M steps to find the maximum marginal likelihood estimators of the scale parameters (also known as tuning parameters), making their estimation easier than for competing methods.</p>
+<p>A second innovation we introduce is a parsimonious specification of models with interac- tions. That is, each covariate is assigned a single (length) scale parameter, regardless of the number of interactions present in the model. Rather than assigning a new scale parameter to tensor product spaces, these inherit the scale parameters of the components through their product. This approach is mathematically justified and has two key advantages: (i) estimation of models with interactions is simplified due to the presence of fewer scale parameters, and (ii) model selection (among models with different interactions present) is simplified, in that simply the model with the highest marginal likelihood can be chosen.</p>
+The I-prior approach is suitable for both parametric and nonparametric regressions. Our simulations show comparatively good performance for model selection in basic multiple regression with interactions. The methodology is also illustrated with a real-data example. An R-package implementing our methodology is available (Jamil, 2019).
+<p></p>
+</div>
+<div id="bib-bergsma-interaction-2023" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Bergsma &amp; Jamil, 2023">
+copy
+</button>
+<pre>@misc{bergsma2023additive,
+  author = {Bergsma, Wicher and Jamil, Haziq},
+  title = {Additive interaction modelling using {I-priors}},
+  year = {2023},
+  eprint = {2007.15766},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2007.15766}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2022" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2022">2022</h2>
+<ol class="refs">
+<li id="jali-2022-factors" data-kw="">
+<span class="apa">Jali, F., Leong, E., &amp; <b>Jamil, H.</b> (2022). Factors affecting readmission to a drug rehabilitation center in Brunei Darussalam. <i>Journal of Population and Social Studies</i>, <i>30</i>, 591–601. <a href="https://doi.org/10.25133/JPSSv302022.033">https://doi.org/10.25133/JPSSv302022.033</a></span> <span class="tags"><a class="tag" href="https://so03.tci-thaijo.org/index.php/jpss/article/view/255492/173431" aria-label="pdf of Jali et al., 2022">pdf</a><button type="button" class="tag" data-reveal="abs-jali-2022-factors" aria-expanded="false" aria-controls="abs-jali-2022-factors" aria-label="abstract of Jali et al., 2022">abstract</button><button type="button" class="tag" data-reveal="bib-jali-2022-factors" aria-expanded="false" aria-controls="bib-jali-2022-factors" aria-label="bib of Jali et al., 2022">bib</button></span>
+<div id="abs-jali-2022-factors" class="reveal" hidden="">
+<p>
+The objective of this study is to examine the socio-demographic factors contributing to the readmission to a drug rehabilitation centre amongst drug addicts in Brunei Darussalam. This retrospective study used de-identified data obtained from the Al-Islah Rehabilitation Centre for the period 1st January 2010 to 31st December 2017. Univariate and multiple logistic regression analyses with stepwise variable selection method were used to estimate and determine significant factors associated with readmission to the centre. A total of 92 out of 705 subjects (13.0%) were readmitted to the rehabilitation centre within the study period with age ranged from 20 to 59 years (mean=36.1, sd=8.6 years). Univariate logistic regression analysis found significant association between readmission and age of onset, district, marital status, and committed other criminal offence. Multiple logistic regression found that subjects who were in the age group of 40 to 49 (odds ratio, OR= 2.24; 95% CI: 1.16 - 4.37), resided in the Belait district (OR= 1.94; 95% CI: 1.00 - 3.63), divorced or widowed (OR= 2.14; 95% CI: 1.19 - 3.82), had committed other criminal offences (OR= 1.91; 95% CI: 1.16 - 3.11), and voluntarily admitted (OR= 2.33; 95% CI: 1.34 - 4.01) were found to be significantly more likely to get readmitted to the rehabilitation centre. This study provides evidence of socio-demographic factors in relation to readmission to the rehabilitation centre in Brunei Darussalam. However, it is recommended for future researchers to explore other statistical analyses such as survival analysis or mixed methods research, combining both qualitative and quantitative research, to compare the findings of the study.
+</p>
+</div>
+<div id="bib-jali-2022-factors" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jali et al., 2022">
+copy
+</button>
+<pre>@article{jali2022factors,
+  author = {Jali, Fadzilah and Leong, Elvynna and Jamil, Haziq},
+  title = {Factors affecting readmission to a drug rehabilitation center in {Brunei} {Darussalam}},
+  journal = {Journal of Population and Social Studies},
+  year = {2022},
+  volume = {30},
+  pages = {591--601},
+  doi = {10.25133/JPSSv302022.033}
+}</pre>
+</div>
+</li>
+<li id="godeke-2022-increase" data-kw="">
+<span class="apa">Gödeke, S.&nbsp;H., <b>Jamil, H.</b>, Schirmer, M., Bretzler, A., Shamsuddin, N., &amp; Mansor, N.&nbsp;H. (2022). Iron and manganese mobilisation due to dam height increase for a tropical reservoir in South East Asia. <i>Environmental Monitoring and Assessment</i>, <i>194</i>(5), Article 358. <a href="https://doi.org/10.1007/s10661-022-10014-x">https://doi.org/10.1007/s10661-022-10014-x</a></span> <span class="tags"><button type="button" class="tag" data-reveal="abs-godeke-2022-increase" aria-expanded="false" aria-controls="abs-godeke-2022-increase" aria-label="abstract of Gödeke et al., 2022">abstract</button><button type="button" class="tag" data-reveal="bib-godeke-2022-increase" aria-expanded="false" aria-controls="bib-godeke-2022-increase" aria-label="bib of Gödeke et al., 2022">bib</button></span>
+<div id="abs-godeke-2022-increase" class="reveal" hidden="">
+<p>
+The aim of this research was the analysis of the effect of a dam height raise on the water quality of a tropical reservoir used for drinking water purposes in Southeast Asia. A particular focus of this study was the analysis of iron and manganese concentrations, a common problem in drinking water reservoirs, which can be released from the sediment under anoxic conditions. Analysis of iron, manganese, pH and ammonia were performed over a 5-year period from daily water sampling at the reservoir. In addition, high frequency monitoring data of nitrate, ammonium, pH and blue green algae were obtained using a monitoring probe. The results showed that due to the raising of the dam water level, previously toxic sediments became submerged triggering an increase in iron and manganese in particular due to the establishment of reducing conditions. Manganese concentrations with values up to 4 mg/l are now exceeding guideline values. The analysis strongly indicated that both iron and manganese have a seasonal component with higher iron and manganese concentrations during the wet season. Over a three-year period afterwards concentrations did not go back to pre-raise levels. The change in water quality was accompanied by a change in pH from previous values of around 5 to pH values of around 6.5. This study showed that the change in water quality, in particular iron, manganese and pH due to the establishment of reducing conditions can have long-term effects on the water quality of a reservoir.
+</p>
+</div>
+<div id="bib-godeke-2022-increase" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Gödeke et al., 2022">
+copy
+</button>
+<pre>@article{gdeke2022iron,
+  author = {Gödeke, Stefan Herwig and Jamil, Haziq and Schirmer, Mario and Bretzler, Anja and Shamsuddin, Norazanita and Mansor, Nur Hakimah},
+  title = {Iron and manganese mobilisation due to dam height increase for a tropical reservoir in {South} {East} {Asia}},
+  journal = {Environmental Monitoring and Assessment},
+  year = {2022},
+  volume = {194},
+  number = {5},
+  pages = {358},
+  doi = {10.1007/s10661-022-10014-x}
+}</pre>
+</div>
+</li>
+<li id="katsikatsou-pairwise-2021" data-kw="latent-variable-models pairwise-likelihood">
+<span class="apa">Katsikatsou, M., Moustaki, I., &amp; <b>Jamil, H.</b> (2022). Pairwise likelihood estimation for confirmatory factor analysis models with categorical variables and data that are missing at random. <i>British Journal of Mathematical and Statistical Psychology</i>, <i>75</i>(1), 23–45. <a href="https://doi.org/10.1111/bmsp.12243">https://doi.org/10.1111/bmsp.12243</a></span> <span class="tags"><button type="button" class="tag" data-reveal="abs-katsikatsou-pairwise-2021" aria-expanded="false" aria-controls="abs-katsikatsou-pairwise-2021" aria-label="abstract of Katsikatsou et al., 2022">abstract</button><button type="button" class="tag" data-reveal="bib-katsikatsou-pairwise-2021" aria-expanded="false" aria-controls="bib-katsikatsou-pairwise-2021" aria-label="bib of Katsikatsou et al., 2022">bib</button></span>
+<div id="abs-katsikatsou-pairwise-2021" class="reveal" hidden="">
+<p>
+Methods for the treatment of item non-response in attitudinal scales and in large-scale assessments under the pairwise likelihood (PL) estimation framework and under a missing at random (MAR) mechanism are proposed. Under a full information likelihood estimation framework and MAR, ignorability of the missing data mechanism does not lead to biased estimates. However, this is not the case for pseudo-likelihood approaches such as the PL. We develop and study the performance of three strategies for incorporating missing values into confirmatory factor analysis under the PL framework, the complete-pairs (CP), the available-cases (AC) and the doubly robust (DR) approaches. The CP and AC require only a model for the observed data and standard errors are easy to compute. Doubly-robust versions of the PL estimation require a predictive model for the missing responses given the observed ones and are computationally more demanding than the AC and CP. A simulation study is used to compare the proposed methods. The proposed methods are employed to analyze the UK data on numeracy and literacy collected as part of the OECD Survey of Adult Skills.
+</p>
+</div>
+<div id="bib-katsikatsou-pairwise-2021" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Katsikatsou et al., 2022">
+copy
+</button>
+<pre>@article{katsikatsou2022pairwise,
+  author = {Katsikatsou, Myrsini and Moustaki, Irini and Jamil, Haziq},
+  title = {Pairwise likelihood estimation for confirmatory factor analysis models with categorical variables and data that are missing at random},
+  journal = {British Journal of Mathematical and Statistical Psychology},
+  year = {2022},
+  volume = {75},
+  number = {1},
+  pages = {23--45},
+  doi = {10.1111/bmsp.12243}
+}</pre>
+</div>
+</li>
+<li id="jamil-advocating-2022" data-kw="">
+<span class="apa"><b>Jamil, H.</b>, Ramli, H.&nbsp;M., &amp; Leong, E. (2022). Advocating blended learning for university undergraduate level mathematical instruction beyond Covid-19. In S.&nbsp;A. Abdul Karim &amp; S.&nbsp;A. Husain (Eds.), <i>Engineering and sciences teaching and learning activities: New systems throughout COVID-19 pandemics</i> (pp.&nbsp;33–45). Springer International Publishing. <a href="https://doi.org/10.1007/978-3-030-79614-3_4">https://doi.org/10.1007/978-3-030-79614-3_4</a></span> <span class="tags"><a class="tag" href="https://osf.io/9t7dy_v1" aria-label="preprint of Jamil et al., 2022">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-advocating-2022" aria-expanded="false" aria-controls="abs-jamil-advocating-2022" aria-label="abstract of Jamil et al., 2022">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-advocating-2022" aria-expanded="false" aria-controls="bib-jamil-advocating-2022" aria-label="bib of Jamil et al., 2022">bib</button></span>
+<div id="abs-jamil-advocating-2022" class="reveal" hidden="">
+<p>
+Institutional mathematics education has long been traditional in its ways of being teacher-centric, a tradition which perhaps dates back to the Ancient Greece. Much like the society in those days, where there was a wary public feeling about the rigidness of the mathematical instruction in Pythagoras’ school, mathematics educators find themselves in a similar position in the common era of 2020. Unlike the Ancient Greece however, the battle is for the sustained delivery of a comprehensive mathematics education in the midst of the Covid-19 pandemic. It would be fair to say that mathematics departments across all levels of the education sector have been affected drastically; more so on instructors who favour the traditional "chalk and talk" method of instruction. In this article, we share several lessons learned in the delivery of mathematical instruction at undergraduate university level during the Covid-19 pandemic, drawing on our experience at Universiti Brunei Darussalam. These include specific methods for implementing online learning effectively, the pros and cons of such methods, and how we can use computer based tools to make learning more conducive. We highly think that these implementations are beneficial to be adapted by mathematics departments anywhere as a means of adapting to the new realities post Covid-19.
+</p>
+</div>
+<div id="bib-jamil-advocating-2022" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil et al., 2022">
+copy
+</button>
+<pre>@incollection{jamil2022advocating,
+  author = {Jamil, Haziq and Ramli, Huda M. and Leong, Elvynna},
+  editor = {Abdul Karim, Samsul Ariffin and Husain, Saiful Azmi},
+  title = {Advocating blended learning for university undergraduate level mathematical instruction beyond {Covid-19}},
+  booktitle = {Engineering and sciences teaching and learning activities: New systems throughout COVID-19 pandemics},
+  publisher = {Springer International Publishing},
+  year = {2022},
+  pages = {33--45},
+  doi = {10.1007/978-3-030-79614-3_4}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2021" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2021">2021</h2>
+<ol class="refs">
+<li id="zaini-2021-investigating" data-kw="">
+<span class="apa">Zaini, A., <b>Jamil, H.</b>, &amp; Leong, E. (2021). <i>I think I understand: Investigating misconceptions regarding hypothesis test concepts among university students</i> [Preprint]. EdArXiv. <a href="https://doi.org/10.35542/osf.io/dj6x9">https://doi.org/10.35542/osf.io/dj6x9</a></span> <span class="tags"><a class="tag" href="https://doi.org/10.35542/osf.io/dj6x9" aria-label="preprint of Zaini et al., 2021">preprint</a><button type="button" class="tag" data-reveal="abs-zaini-2021-investigating" aria-expanded="false" aria-controls="abs-zaini-2021-investigating" aria-label="abstract of Zaini et al., 2021">abstract</button><button type="button" class="tag" data-reveal="bib-zaini-2021-investigating" aria-expanded="false" aria-controls="bib-zaini-2021-investigating" aria-label="bib of Zaini et al., 2021">bib</button></span>
+<div id="abs-zaini-2021-investigating" class="reveal" hidden="">
+<p>
+Hypothesis testing is an essential tool among researchers and practitioners alike, with its use being being widely taught in many a programme at university level. However, past studies have shown that students hold misconceptions about important statistical concepts. This present study aims to reconfirm past efforts in this area, specifically in a South East Asian higher education institution. To test how well undergraduate university students’ understood key concepts in hypothesis testing, an online multiple choice questionnaire was deployed. The questionnaire also asked for students’ confidence ratings for each question, allowing us to distinguish the confident versus non-confident incorrect responses. A follow-up interview was then conducted to give deeper insights into reasons behind respondents’ errors. The main finding is that there are significantly more confident wrong answers than non-confident ones – highly indicative of the presence of misconceptions among respondents. Among them, students firmly believed that statistical inference procedures provide a direct calculational proof of the null hypothesis. Additionally, students have difficulty formulating correct hypotheses to be tested, and have poor grasp of the role of significance levels in hypothesis testing. Whether or not students were taking a quantitative-focused programme, or had prior statistics training, had no bearing on their survey score. Despite this, confidence ratings were significantly higher in both groups.
+</p>
+</div>
+<div id="bib-zaini-2021-investigating" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Zaini et al., 2021">
+copy
+</button>
+<pre>@misc{zaini2021i,
+  author = {Zaini, Aida and Jamil, Haziq and Leong, Elvynna},
+  title = {I think {I} understand: {Investigating} misconceptions regarding hypothesis test concepts among university students},
+  howpublished = {EdArXiv},
+  year = {2021},
+  doi = {10.35542/osf.io/dj6x9}
+}</pre>
+</div>
+</li>
+<li id="koukounari-latent-2021" data-kw="latent-variable-models">
+<span class="apa">Koukounari, A., <b>Jamil, H.</b>, Erosheva, E., Shiff, C., &amp; Moustaki, I. (2021). Latent class analysis: Insights about design and analysis of schistosomiasis diagnostic studies. <i>PLOS Neglected Tropical Diseases</i>, <i>15</i>(2), Article e0009042. <a href="https://doi.org/10.1371/journal.pntd.0009042">https://doi.org/10.1371/journal.pntd.0009042</a></span> <span class="tags"><button type="button" class="tag" data-reveal="abs-koukounari-latent-2021" aria-expanded="false" aria-controls="abs-koukounari-latent-2021" aria-label="abstract of Koukounari et al., 2021">abstract</button><button type="button" class="tag" data-reveal="bib-koukounari-latent-2021" aria-expanded="false" aria-controls="bib-koukounari-latent-2021" aria-label="bib of Koukounari et al., 2021">bib</button></span>
+<div id="abs-koukounari-latent-2021" class="reveal" hidden="">
+<p>
+Various global health initiatives are currently advocating the elimination of schistosomiasis within the next decade. Schistosomiasis is a highly debilitating tropical infectious disease with severe burden of morbidity and thus operational research accurately evaluating diagnostics that quantify the epidemic status for guiding effective strategies is essential. Latent class models (LCMs) have been generally considered in epidemiology and in particular in recent schistosomiasis diagnostic studies as a flexible tool for evaluating diagnostics because assessing the true infection status (via a gold standard) is not possible. However, within the biostatistics literature, classical LCM have already been criticised for real-life problems under violation of the conditional independence (CI) assumption and when applied to a small number of diagnostics (i.e.&nbsp;most often 3-5 diagnostic tests). Solutions of relaxing the CI assumption and accounting for zero-inflation, as well as collecting partial gold standard information, have been proposed, offering the potential for more robust model estimates. In the current article, we examined such approaches in the context of schistosomiasis via analysis of two real datasets and extensive simulation studies. Our main conclusions highlighted poor model fit in low prevalence settings and the necessity of collecting partial gold standard information in such settings in order to improve the accuracy and reduce bias of sensitivity and specificity estimates.
+</p>
+</div>
+<div id="bib-koukounari-latent-2021" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Koukounari et al., 2021">
+copy
+</button>
+<pre>@article{koukounari2021latent,
+  author = {Koukounari, Artemis and Jamil, Haziq and Erosheva, Elena and Shiff, Clive and Moustaki, Irini},
+  title = {Latent class analysis: {Insights} about design and analysis of schistosomiasis diagnostic studies},
+  journal = {PLOS Neglected Tropical Diseases},
+  year = {2021},
+  volume = {15},
+  number = {2},
+  pages = {e0009042},
+  doi = {10.1371/journal.pntd.0009042}
+}</pre>
+</div>
+</li>
+<li id="jamil-bayesian-2021" data-kw="bayesian-computation">
+<span class="apa"><b>Jamil, H.</b>, &amp; Bergsma, W. (2021). Bayesian variable selection for linear models using I-priors. In S.&nbsp;A. Abdul Karim (Ed.), <i>Theoretical, modelling and numerical simulations toward Industry 4.0</i> (pp.&nbsp;107–132). Springer Singapore. <a href="https://doi.org/10.1007/978-981-15-8987-4_8">https://doi.org/10.1007/978-981-15-8987-4_8</a></span> <span class="tags"><button type="button" class="tag" data-reveal="abs-jamil-bayesian-2021" aria-expanded="false" aria-controls="abs-jamil-bayesian-2021" aria-label="abstract of Jamil &amp; Bergsma, 2021">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-bayesian-2021" aria-expanded="false" aria-controls="bib-jamil-bayesian-2021" aria-label="bib of Jamil &amp; Bergsma, 2021">bib</button></span>
+<div id="abs-jamil-bayesian-2021" class="reveal" hidden="">
+<p>
+The Bayesian approach to modelling differs from the frequentist approach primarily in the supplementation of additional information about the parameters to the data. If we specify a "good" prior, in the sense that the prior nudges the likelihood in the right direction, then the estimates will also be good. This is what we aim to do in the case of variable selection problems, whereby the Bayesian method reduces the selection problem to one of estimation from a true search of the variable space for the model which optimises a certain criterion. We contribute to the vastly available literature of variable selection methods by using I-priors <a href="https://doi.org/10.1016/j.ecosta.2019.10.002">(Bergsma, 2019)</a>—a class of Gaussian distributions which has the distinguishing property of having covariance proportional to the Fisher information (of the model parameters). The original motivation behind the I-prior methodology was to develop a novel unifying approach to various regression models. In this work, we detail the I-prior model used, and showcase some simulation results and several real-world applications in which the I-prior performs favourably compared to other prior distributions and/or variable selection techniques in terms of model size, <span class="math inline">\(R^2\)</span>, predictive ability, and so on.
+</p>
+</div>
+<div id="bib-jamil-bayesian-2021" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil &amp; Bergsma, 2021">
+copy
+</button>
+<pre>@incollection{jamil2021bayesian,
+  author = {Jamil, Haziq and Bergsma, Wicher},
+  editor = {Abdul Karim, Samsul Ariffin},
+  title = {Bayesian variable selection for linear models using {I-priors}},
+  booktitle = {Theoretical, modelling and numerical simulations toward Industry 4.0},
+  publisher = {Springer Singapore},
+  year = {2021},
+  pages = {107--132},
+  doi = {10.1007/978-981-15-8987-4_8}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2020" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2020">2020</h2>
+<ol class="refs">
+<li id="bergsma-regression-2020" data-kw="bayesian-computation">
+<span class="apa">Bergsma, W., &amp; <b>Jamil, H.</b> (2020). <i>Regression modelling with I-priors: With applications to functional, multilevel, and longitudinal data</i> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2007.15766v3">https://arxiv.org/abs/2007.15766v3</a></span> <span class="tags"><a class="tag" href="https://arxiv.org/pdf/2007.15766v3" aria-label="preprint of Bergsma &amp; Jamil, 2020">preprint</a><button type="button" class="tag" data-reveal="abs-bergsma-regression-2020" aria-expanded="false" aria-controls="abs-bergsma-regression-2020" aria-label="abstract of Bergsma &amp; Jamil, 2020">abstract</button><button type="button" class="tag" data-reveal="bib-bergsma-regression-2020" aria-expanded="false" aria-controls="bib-bergsma-regression-2020" aria-label="bib of Bergsma &amp; Jamil, 2020">bib</button></span>
+<div id="abs-bergsma-regression-2020" class="reveal" hidden="">
+<p>
+We introduce the I-prior methodology as a unifying framework for estimating a variety of regression models, including varying coefficient, multilevel, longitudinal models, and models with functional covariates and responses. It can also be used for multi-class classification, with low or high dimensional covariates. The I-prior is generally defined as a maximum entropy prior. For a regression function, the I-prior is Gaussian with covariance kernel proportional to the Fisher information on the regression function, which is estimated by its posterior distribution under the I-prior. The I-prior has the intuitively appealing property that the more information is available on a linear functional of the regression function, the larger the prior variance, and the smaller the influence of the prior mean on the posterior distribution. Advantages compared to competing methods, such as Gaussian process regression or Tikhonov regularization, are ease of estimation and model comparison. In particular, we develop an EM algorithm with a simple E and M step for estimating hyperparameters, facilitating estimation for complex models. We also propose a novel parsimonious model formulation, requiring a single scale parameter for each (possibly multidimensional) covariate and no further parameters for interaction effects. This simplifies estimation because fewer hyperparameters need to be estimated, and also simplifies model comparison of models with the same covariates but different interaction effects; in this case, the model with the highest estimated likelihood can be selected. Using a number of widely analyzed real data sets we show that predictive performance of our methodology is competitive. An R-package implementing the methodology is available (Jamil, 2019).
+</p>
+</div>
+<div id="bib-bergsma-regression-2020" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Bergsma &amp; Jamil, 2020">
+copy
+</button>
+<pre>@misc{bergsma2020regression,
+  author = {Bergsma, Wicher and Jamil, Haziq},
+  title = {Regression modelling with {I-priors:} {With} applications to functional, multilevel, and longitudinal data},
+  howpublished = {arXiv},
+  year = {2020},
+  url = {https://arxiv.org/abs/2007.15766v3}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2019" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2019">2019</h2>
+<ol class="refs">
+<li id="jamil-iprior-2019" data-kw="bayesian-computation">
+<span class="apa"><b>Jamil, H.</b>, &amp; Bergsma, W. (2019). <i>iprior: An R package for regression modelling using I-priors</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1912.01376">https://doi.org/10.48550/arXiv.1912.01376</a></span> <span class="tags"><a class="tag" href="https://arxiv.org/pdf/1912.01376" aria-label="preprint of Jamil &amp; Bergsma, 2019">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-iprior-2019" aria-expanded="false" aria-controls="abs-jamil-iprior-2019" aria-label="abstract of Jamil &amp; Bergsma, 2019">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-iprior-2019" aria-expanded="false" aria-controls="bib-jamil-iprior-2019" aria-label="bib of Jamil &amp; Bergsma, 2019">bib</button></span>
+<div id="abs-jamil-iprior-2019" class="reveal" hidden="">
+<p>
+This is an overview of the R package iprior, which implements a unified methodology for fitting parametric and nonparametric regression models, including additive models, multilevel models, and models with one or more functional covariates. Based on the principle of maximum entropy, an I-prior is an objective Gaussian process prior for the regression function with covariance kernel equal to its Fisher information. The regression function is estimated by its posterior mean under the I-prior, and hyperparameters are estimated via maximum marginal likelihood. Estimation of I-prior models is simple and inference straightforward, while small and large sample predictive performances are comparative, and often better, to similar leading state-of-the-art models. We illustrate the use of the iprior package by analysing a simulated toy data set as well as three real-data examples, in particular, a multilevel data set, a longitudinal data set, and a dataset involving a functional covariate.
+</p>
+</div>
+<div id="bib-jamil-iprior-2019" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil &amp; Bergsma, 2019">
+copy
+</button>
+<pre>@misc{jamil2019iprior,
+  author = {Jamil, Haziq and Bergsma, Wicher},
+  title = {iprior: {An} {R} package for regression modelling using {I-priors}},
+  year = {2019},
+  eprint = {1912.01376},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.1912.01376}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2018" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2018">2018</h2>
+<ol class="refs">
+<li id="jamil-2018-phdthesis" data-kw="bayesian-computation">
+<span class="apa"><b>Jamil, H.</b> (2018). <i>Regression modelling using priors depending on Fisher information covariance kernels (I-priors)</i> [Doctoral dissertation, London School of Economics and Political Science]. LSE Research Online. <a href="https://doi.org/10.21953/lse.qq05sap697cp">https://doi.org/10.21953/lse.qq05sap697cp</a></span> <span class="tags"><a class="tag" href="https://researchonline.lse.ac.uk/id/eprint/134797/1/Jamil_regression-modelling.pdf" aria-label="pdf of Jamil, 2018">pdf</a><a class="tag" href="https://myphdcode.haziqj.ml/" aria-label="code of Jamil, 2018">code</a><a class="tag" href="https://haziqj.github.io/phd-thesis/" aria-label="slides of Jamil, 2018">slides</a><button type="button" class="tag" data-reveal="abs-jamil-2018-phdthesis" aria-expanded="false" aria-controls="abs-jamil-2018-phdthesis" aria-label="abstract of Jamil, 2018">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-2018-phdthesis" aria-expanded="false" aria-controls="bib-jamil-2018-phdthesis" aria-label="bib of Jamil, 2018">bib</button></span>
+<div id="abs-jamil-2018-phdthesis" class="reveal" hidden="">
+<p>
+</p><p>Regression analysis is undoubtedly an important tool to understand the relationship between one or more explanatory and independent variables of interest. In this thesis, we explore a novel methodology for fitting a wide range of parametric and nonparametric regression models, called the I-prior methodology <a href="https://doi.org/10.1016/j.ecosta.2019.10.002">(Bergsma, 2019)</a>.</p>
+<p>We assume that the regression function belongs to a reproducing kernel Hilbert or Kreĭn space of functions, and by doing so, allows us to utilise the convenient topologies of these vector spaces. This is important for the derivation of the Fisher information of the regression function, which might be infinite dimensional. Based on the principle of maximum entropy, an I-prior is an objective Gaussian process prior for the regression function with covariance function proportional to its Fisher information.</p>
+<p>Our work focusses on the statistical methodology and computational aspects of fitting I-priors models. We examine a likelihood-based approach (direct optimisation and EM algorithm) for fitting I-prior models with normally distributed errors. The culmination of this work is the <code>R</code> package <a href="https://cran.r-project.org/package=iprior"><code>iprior</code></a> which has been made publicly available on CRAN. The normal I-prior methodology is subsequently extended to fit categorical response models, achieved by ‘’squashing’’ the regression functions through a probit sigmoid function. Estimation of I-probit models, as we call it, proves challenging due to the intractable integral involved in computing the likelihood. We overcome this difficulty by way of variational approximations. Finally, we turn to a fully Bayesian approach of variable selection using I-priors for linear models to tackle multicollinearity.</p>
+We illustrate the use of I-priors in various simulated and real-data examples. Our study advocates the I-prior methodology as being a simple, intuitive, and comparable alternative to similar leading state-of-the-art models.
+<p></p>
+</div>
+<div id="bib-jamil-2018-phdthesis" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil, 2018">
+copy
+</button>
+<pre>@phdthesis{jamil2018regression,
+  author = {Jamil, Haziq},
+  title = {Regression modelling using priors depending on {Fisher} information covariance kernels {(I-priors)}},
+  school = {London School of Economics and Political Science},
+  year = {2018},
+  doi = {10.21953/lse.qq05sap697cp}
+}</pre>
+</div>
+</li>
+</ol>
+</section>
+<section id="y2010" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y2010">2010</h2>
+<ol class="refs">
+<li id="mastersthesis" data-kw="">
+<span class="apa"><b>Jamil, H.</b> (2010). <i>Analysis of paired comparison data using Bradley-Terry models with applications to football data</i> [Unpublished master's thesis]. University of Warwick.</span> <span class="tags"><a class="tag" href="files/publications/mastersthesis.pdf" aria-label="pdf of Jamil, 2010">pdf</a><button type="button" class="tag" data-reveal="abs-mastersthesis" aria-expanded="false" aria-controls="abs-mastersthesis" aria-label="abstract of Jamil, 2010">abstract</button><button type="button" class="tag" data-reveal="bib-mastersthesis" aria-expanded="false" aria-controls="bib-mastersthesis" aria-label="bib of Jamil, 2010">bib</button></span>
+<div id="abs-mastersthesis" class="reveal" hidden="">
+<p>
+This dissertation focusses mainly on the Bradley-Terry model and its extensions to in- vestigate three aspects of English Premier League football. Firstly, a comparison of the estimated model rankings with the actual league table will be discussed and how well the model serves as a predictor of the final standings at the end of the season after sev- eral games have been played. Secondly, a home advantage analysis of the teams will be conducted. Thirdly, an estimation of player rankings based on team performances will be attempted. All analyses were conducted in R using the glm() framework, with the exception of the third model, which was specifically coded and solved using an optimi- sation function in R. While the first two analyses generally showed a good fit and clear results, the third one was not as straightforward. The failure to find stationary points in the optimisation problem suggests more work needs to be done to refine the model.
+</p>
+</div>
+<div id="bib-mastersthesis" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil, 2010">
+copy
+</button>
+<pre>@mastersthesis{jamil2010analysis,
+  author = {Jamil, Haziq},
+  title = {Analysis of paired comparison data using {Bradley-Terry} models with applications to football data},
+  school = {University of Warwick},
+  year = {2010},
+  url = {https://haziqj.ml/files/publications/mastersthesis.pdf}
+}</pre>
+</div>
+</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/haziqj\.ml");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Typeset in Source Serif 4 with <a href="https://quarto.org">Quarto</a> · © 2026 Haziq Jamil</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

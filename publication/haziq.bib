@@ -1,101 +1,287 @@
-@Article{bergsma_regression_2020,
-  abstract = {We introduce the I-prior methodology as a unifying framework for estimating a variety of regression models, including varying coefficient, multilevel, longitudinal models, and models with functional covariates and responses. It can also be used for multi-class classification, with low or high dimensional covariates. The I-prior is generally defined as a maximum entropy prior. For a regression function, the I-prior is Gaussian with covariance kernel proportional to the Fisher information on the regression function, which is estimated by its posterior distribution under the I-prior. The I-prior has the intuitively appealing property that the more information is available on a linear functional of the regression function, the larger the prior variance, and the smaller the influence of the prior mean on the posterior distribution. Advantages compared to competing methods, such as Gaussian process regression or Tikhonov regularization, are ease of estimation and model comparison. In particular, we develop an EM algorithm with a simple E and M step for estimating hyperparameters, facilitating estimation for complex models. We also propose a novel parsimonious model formulation, requiring a single scale parameter for each (possibly multidimensional) covariate and no further parameters for interaction effects. This simplifies estimation because fewer hyperparameters need to be estimated, and also simplifies model comparison of models with the same covariates but different interaction effects; in this case, the model with the highest estimated likelihood can be selected. Using a number of widely analyzed real data sets we show that predictive performance of our methodology is competitive. An R-package implementing the methodology is available (Jamil, 2019).},
-  author = {Wicher Bergsma and Haziq Jamil},
-  journal = {arXiv:2007.15766 [math, stat]},
-  keywords = {reproducing kernel, RKHS, RKKS, Fisher information, objective prior, empirical Bayes},
-  month = {September},
-  title = {Regression modelling with I-priors: With applications to functional, multilevel and longitudinal data},
-  url = {http://arxiv.org/abs/2007.15766},
-  year = {2020},
+@misc{alhyari2026deterministic,
+  author = {Alhyari, Mohammad and Jamil, Haziq and Montcho, Hans and Rue, Håvard},
+  title = {Deterministic leave-one-cluster-out cross-validation for multilevel {Bayesian} structural equation models},
+  year = {2026},
+  eprint = {2609.00670},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2609.00670}
 }
 
-@PhdThesis{jamil2018phdthesis,
-  author = {Haziq Jamil},
-  month = {10},
-  school = {London School of Economics and Political Science},
-  title = {Regression modelling using priors depending on Fisher information covariance kernels (I-priors)},
-  url = {https://phd.haziqj.ml},
-  year = {2018},
+@misc{frenisterrantino2026informative,
+  author = {Freni-Sterrantino, Anna and van Niekerk, Janet and Krainski, Elias Teixeira and Rustand, Denis and Jamil, Haziq and Rue, Håvard},
+  title = {Informative distance-based priors for correlation matrices centred on a target reference},
+  year = {2026},
+  eprint = {2607.18926},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2607.18926}
 }
 
-@InCollection{jamil_advocating_2022,
-  abstract = {Institutional mathematics education has long been traditional in its ways of being teacher-centric, a tradition which perhaps dates back to the Ancient Greece. Much like the society in those days, where there was a wary public feeling about the rigidness of the mathematical instruction in Pythagoras' school, mathematics educators find themselves in a similar position in the common era of 2020. Unlike the Ancient Greece however, the battle is for the sustained delivery of a comprehensive mathematics education in the midst of the Covid-19 pandemic. It would be fair to say that mathematics departments across all levels of the education sector have been affected drastically; more so on instructors who favour the traditional ``chalk and talk'' method of instruction. In this article, we share several lessons learned in the delivery of mathematical instruction at undergraduate university level during the Covid-19 pandemic, drawing on our experience at Universiti Brunei Darussalam. These include specific methods for implementing online learning effectively, the pros and cons of such methods, and how we can use computer based tools to make learning more conducive. We highly think that these implementations are beneficial to be adapted by mathematics departments anywhere as a means of adapting to the new realities post Covid-19.},
-  address = {Cham},
-  author = {Haziq Jamil and Huda M. Ramli and Elvynna Leong},
-  booktitle = {Engineering and Sciences Teaching and Learning Activities: New Systems Throughout COVID-19 Pandemics},
-  doi = {10.1007/978-3-030-79614-3_4},
-  editor = {Samsul Ariffin {Abdul Karim} and Saiful Azmi Husain},
-  isbn = {978-3-030-79614-3},
-  keywords = {Automated assessments, Blended learning, Dynamic exercises, Learning management systems},
-  language = {en},
-  pages = {33--45},
-  publisher = {Springer},
-  series = {Studies in Systems, Decision and Control},
-  title = {Advocating Blended Learning for University Undergraduate Level Mathematical Instruction Beyond Covid-19},
-  year = {2022},
+@misc{jamil2026implementation,
+  author = {Jamil, Haziq and Rue, Håvard},
+  title = {Implementation and workflows for {INLA-based} approximate {Bayesian} structural equation modelling},
+  year = {2026},
+  eprint = {2604.00671},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2604.00671}
 }
 
-@InCollection{jamil_bayesian_2021,
-  abstract = {The Bayesian approach to modelling differs from the frequentist approach primarily in the supplementation of additional information about the parameters to the data. If we specify a ``good'' prior, in the sense that the prior nudges the likelihood in the right direction, then the estimates will also be good. This is what we aim to do in the case of variable selection problems, whereby the Bayesian method reduces the selection problem to one of estimation from a true search of the variable space for the model which optimises a certain criterion. We contribute to the vastly available literature of variable selection methods by using I-priors [5]---a class of Gaussian distributions which has the distinguishing property of having covariance proportional to the Fisher information (of the model parameters). The original motivation behind the I-prior methodology was to develop a novel unifying approach to various regression models. In this work, we detail the I-prior model used, and showcase some simulation results and several real-world applications in which the I-prior performs favourably compared to other prior distributions and/or variable selection techniques in terms of model size, $R^2$, predictive ability, and so on.},
-  address = {Singapore},
-  author = {Haziq Jamil and Wicher Bergsma},
-  booktitle = {Theoretical, Modelling and Numerical Simulations Toward Industry 4.0},
-  doi = {10.1007/978-981-15-8987-4_8},
-  editor = {Samsul Ariffin {Abdul Karim}},
-  isbn = {981-15-8987-9},
-  keywords = {Bayesian, Collinearity, Linear regression, MCMC, Variable selection},
-  language = {en},
-  pages = {107--132},
-  publisher = {Springer},
-  series = {Studies in Systems, Decision and Control},
-  title = {Bayesian Variable Selection for Linear Models Using I-Priors},
-  year = {2021},
+@misc{jamil2026approximate,
+  author = {Jamil, Haziq and Rue, Håvard},
+  title = {Approximate {Bayesian} inference for structural equation models using integrated nested {Laplace} approximations},
+  year = {2026},
+  eprint = {2603.25690},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2603.25690}
 }
 
-@Article{jamil_iprior_2019,
-  abstract = {This is an overview of the R package iprior, which implements a unified methodology for fitting parametric and nonparametric regression models, including additive models, multilevel models, and models with one or more functional covariates. Based on the principle of maximum entropy, an I-prior is an objective Gaussian process prior for the regression function with covariance kernel equal to its Fisher information. The regression function is estimated by its posterior mean under the I-prior, and hyperparameters are estimated via maximum marginal likelihood. Estimation of I-prior models is simple and inference straightforward, while small and large sample predictive performances are comparative, and often better, to similar leading state-of-the-art models. We illustrate the use of the iprior package by analysing a simulated toy data set as well as three real-data examples, in particular, a multilevel data set, a longitudinal data set, and a dataset involving a functional covariate.},
-  author = {Haziq Jamil and Wicher Bergsma},
-  journal = {arXiv:1912.01376 [stat]},
-  keywords = {Gaussian process regression, objective prior, empirical Bayes, RKHS, EM algorithm, Nystrom method, I-prior},
-  title = {iprior: An R Package for Regression Modelling using I-priors},
-  url = {http://arxiv.org/abs/1912.01376},
-  year = {2019},
+@article{jamil2026biasreduced,
+  author = {Jamil, Haziq and Rosseel, Yves and Kemp, Oliver and Kosmidis, Ioannis},
+  title = {Bias-reduced estimation of structural equation models},
+  journal = {Structural Equation Modeling: A Multidisciplinary Journal},
+  year = {2026},
+  volume = {33},
+  number = {3},
+  pages = {376--392},
+  doi = {10.1080/10705511.2025.2610462}
 }
 
-@Article{katsikatsou_pairwise_2021,
-  abstract = {Methods for the treatment of item non-response in attitudinal scales and in large-scale assessments under the pairwise likelihood (PL) estimation framework and under a missing at random (MAR) mechanism are proposed. Under a full information likelihood estimation framework and MAR, ignorability of the missing data mechanism does not lead to biased estimates. However, this is not the case for pseudo-likelihood approaches such as the PL. We develop and study the performance of three strategies for incorporating missing values into confirmatory factor analysis under the PL framework, the complete-pairs (CP), the available-cases (AC) and the doubly robust (DR) approaches. The CP and AC require only a model for the observed data and standard errors are easy to compute. Doubly-robust versions of the PL estimation require a predictive model for the missing responses given the observed ones and are computationally more demanding than the AC and CP. A simulation study is used to compare the proposed methods. The proposed methods are employed to analyze the UK data on numeracy and literacy collected as part of the OECD Survey of Adult Skills.},
-  author = {Myrsini Katsikatsou and Irini Moustaki and Haziq Jamil},
-  doi = {10.1111/bmsp.12243},
-  issn = {2044-8317},
+@misc{kinasih2025a,
+  author = {Kinasih, Indira Puteri and Jamil, Haziq and Leong, Elvynna},
+  title = {A {Bayesian} factor analytic approach for handling missing data in spatial regressions models},
+  howpublished = {ResearchGate},
+  year = {2025},
+  doi = {10.13140/RG.2.2.30776.61448}
+}
+
+@incollection{jamil2025leveraging,
+  author = {Jamil, Haziq and Usop, Fatin and Ramli, Huda Mohd},
+  editor = {Abdul Karim, Samsul Ariffin and Baharum, Aslina},
+  title = {Leveraging sparse {Gaussian} processes for property price modelling and sustainable urban planning},
+  booktitle = {Intelligent systems of computing and informatics in sustainable urban development},
+  publisher = {CRC Press},
+  year = {2025},
+  pages = {10--24},
+  doi = {10.1201/9781003518396-2}
+}
+
+@article{kinasih2025conditionally,
+  author = {Kinasih, Indira Puteri and Jamil, Haziq and Leong, Elvynna},
+  title = {Conditionally autoregressive models for house price data: {Insights} from a comparative simulation study},
+  journal = {Journal of Statistical Theory and Applications},
+  year = {2025},
+  volume = {24},
+  number = {3},
+  pages = {636--662},
+  doi = {10.1007/s44199-025-00122-1}
+}
+
+@article{jamil2025from,
+  author = {Jamil, Haziq and Noorosmawie, Amira Barizah and Rabu, Hafeezul Waezz and Abdul Razak, Lutfi},
+  title = {From archives to {AI:} {Residential} property data across three decades in {Brunei} {Darussalam}},
+  journal = {Data in Brief},
+  year = {2025},
+  volume = {60},
+  pages = {111505},
+  doi = {10.1016/j.dib.2025.111505}
+}
+
+@article{jamil2025a,
+  author = {Jamil, Haziq},
+  title = {A spatio-temporal analysis of house prices in {Brunei} {Darussalam}},
+  journal = {Quality & Quantity},
+  year = {2025},
+  volume = {59},
+  number = {6},
+  pages = {5089--5120},
+  doi = {10.1007/s11135-025-02164-0}
+}
+
+@article{noorashid2024an,
+  author = {Noorashid, Najib and Jamil, Haziq},
+  title = {An exploratory investigation on foreign language anxiety among {English} for {Islamic} {Education} learners in {Brunei} {Darussalam}},
+  journal = {Electronic Journal of Foreign Language Teaching},
+  year = {2024},
+  volume = {21},
+  number = {2},
+  pages = {211--234},
+  doi = {10.56040/nnhj2123}
+}
+
+@article{jamil2025pairwise,
+  author = {Jamil, Haziq and Moustaki, Irini and Skinner, Chris},
+  title = {Pairwise likelihood estimation and limited-information goodness-of-fit test statistics for binary factor analysis models under complex survey sampling},
   journal = {British Journal of Mathematical and Statistical Psychology},
-  keywords = {composite likelihood, latent variable models},
-  language = {en},
-  title = {Pairwise likelihood estimation for confirmatory factor analysis models with categorical variables and data that are missing at random},
-  year = {2021},
+  year = {2025},
+  volume = {78},
+  number = {1},
+  pages = {258--285},
+  doi = {10.1111/bmsp.12358}
 }
 
-@Article{koukounari_latent_2021,
-  abstract = {Various global health initiatives are currently advocating the elimination of schistosomiasis within the next decade. Schistosomiasis is a highly debilitating tropical infectious disease with severe burden of morbidity and thus operational research accurately evaluating diagnostics that quantify the epidemic status for guiding effective strategies is essential. Latent class models (LCMs) have been generally considered in epidemiology and in particular in recent schistosomiasis diagnostic studies as a flexible tool for evaluating diagnostics because assessing the true infection status (via a gold standard) is not possible. However, within the biostatistics literature, classical LCM have already been criticised for real-life problems under violation of the conditional independence (CI) assumption and when applied to a small number of diagnostics (i.e. most often 3-5 diagnostic tests). Solutions of relaxing the CI assumption and accounting for zero-inflation, as well as collecting partial gold standard information, have been proposed, offering the potential for more robust model estimates. In the current article, we examined such approaches in the context of schistosomiasis via analysis of two real datasets and extensive simulation studies. Our main conclusions highlighted poor model fit in low prevalence settings and the necessity of collecting partial gold standard information in such settings in order to improve the accuracy and reduce bias of sensitivity and specificity estimates.},
-  author = {Artemis Koukounari and Haziq Jamil and Elena Erosheva and Clive Shiff and Irini Moustaki},
-  doi = {10.1371/journal.pntd.0009042},
-  editor = {Maria Elena Bottazzi},
-  issn = {1935-2735},
+@article{hayat2024an,
+  author = {Hayat, Sakander and Arfan, Azri and Khan, Asad and Jamil, Haziq and Alenazi, Mohammed J. F.},
+  title = {An optimization problem for computing predictive potential of general sum/product-connectivity topological indices of physicochemical properties of benzenoid hydrocarbons},
+  journal = {Axioms},
+  year = {2024},
+  volume = {13},
+  number = {6},
+  pages = {342},
+  doi = {10.3390/axioms13060342}
+}
+
+@article{onifade2023importance,
+  author = {Onifade, Oluwakemisola and Shamsuddin, Norazanita and Lai, Daphne Teck Ching and Jamil, Haziq and Gödeke, Stefan Herwig},
+  title = {Importance of baseline assessments: {Monitoring} of {Brunei} {River's} water quality},
+  journal = {H2Open Journal},
+  year = {2023},
+  volume = {6},
+  number = {4},
+  pages = {518--534},
+  doi = {10.2166/h2oj.2023.168}
+}
+
+@article{hayat2023extremal,
+  author = {Hayat, Sakander and Khan, Muhammad Adil and Khan, Asad and Jamil, Haziq and Malik, Muhammad Yasir Hayat},
+  title = {Extremal {hyper-Zagreb} index of trees of given segments with applications to regression modeling in {QSPR} studies},
+  journal = {Alexandria Engineering Journal},
+  year = {2023},
+  volume = {80},
+  pages = {259--268},
+  doi = {10.1016/j.aej.2023.08.051}
+}
+
+@article{hayat2023statistical,
+  author = {Hayat, Sakander and Suhaili, Nurin and Jamil, Haziq},
+  title = {Statistical significance of valency-based topological descriptors for correlating thermodynamic properties of benzenoid hydrocarbons with applications},
+  journal = {Computational and Theoretical Chemistry},
+  year = {2023},
+  volume = {1227},
+  pages = {114259},
+  doi = {10.1016/j.comptc.2023.114259}
+}
+
+@article{arshad2023the,
+  author = {Arshad, Muhammad and Hayat, Sakander and Jamil, Haziq},
+  title = {The domination number of the king's graph},
+  journal = {Computational and Applied Mathematics},
+  year = {2023},
+  volume = {42},
+  number = {6},
+  pages = {251},
+  doi = {10.1007/s40314-023-02386-8}
+}
+
+@misc{bergsma2023additive,
+  author = {Bergsma, Wicher and Jamil, Haziq},
+  title = {Additive interaction modelling using {I-priors}},
+  year = {2023},
+  eprint = {2007.15766},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2007.15766}
+}
+
+@article{jali2022factors,
+  author = {Jali, Fadzilah and Leong, Elvynna and Jamil, Haziq},
+  title = {Factors affecting readmission to a drug rehabilitation center in {Brunei} {Darussalam}},
+  journal = {Journal of Population and Social Studies},
+  year = {2022},
+  volume = {30},
+  pages = {591--601},
+  doi = {10.25133/JPSSv302022.033}
+}
+
+@article{gdeke2022iron,
+  author = {Gödeke, Stefan Herwig and Jamil, Haziq and Schirmer, Mario and Bretzler, Anja and Shamsuddin, Norazanita and Mansor, Nur Hakimah},
+  title = {Iron and manganese mobilisation due to dam height increase for a tropical reservoir in {South} {East} {Asia}},
+  journal = {Environmental Monitoring and Assessment},
+  year = {2022},
+  volume = {194},
+  number = {5},
+  pages = {358},
+  doi = {10.1007/s10661-022-10014-x}
+}
+
+@article{katsikatsou2022pairwise,
+  author = {Katsikatsou, Myrsini and Moustaki, Irini and Jamil, Haziq},
+  title = {Pairwise likelihood estimation for confirmatory factor analysis models with categorical variables and data that are missing at random},
+  journal = {British Journal of Mathematical and Statistical Psychology},
+  year = {2022},
+  volume = {75},
+  number = {1},
+  pages = {23--45},
+  doi = {10.1111/bmsp.12243}
+}
+
+@misc{zaini2021i,
+  author = {Zaini, Aida and Jamil, Haziq and Leong, Elvynna},
+  title = {I think {I} understand: {Investigating} misconceptions regarding hypothesis test concepts among university students},
+  howpublished = {EdArXiv},
+  year = {2021},
+  doi = {10.35542/osf.io/dj6x9}
+}
+
+@incollection{jamil2022advocating,
+  author = {Jamil, Haziq and Ramli, Huda M. and Leong, Elvynna},
+  editor = {Abdul Karim, Samsul Ariffin and Husain, Saiful Azmi},
+  title = {Advocating blended learning for university undergraduate level mathematical instruction beyond {Covid-19}},
+  booktitle = {Engineering and sciences teaching and learning activities: New systems throughout COVID-19 pandemics},
+  publisher = {Springer International Publishing},
+  year = {2022},
+  pages = {33--45},
+  doi = {10.1007/978-3-030-79614-3_4}
+}
+
+@article{koukounari2021latent,
+  author = {Koukounari, Artemis and Jamil, Haziq and Erosheva, Elena and Shiff, Clive and Moustaki, Irini},
+  title = {Latent class analysis: {Insights} about design and analysis of schistosomiasis diagnostic studies},
   journal = {PLOS Neglected Tropical Diseases},
-  language = {en},
+  year = {2021},
+  volume = {15},
   number = {2},
   pages = {e0009042},
-  shorttitle = {Latent Class Analysis},
-  title = {Latent Class Analysis: Insights about design and analysis of schistosomiasis diagnostic studies},
-  url = {https://dx.plos.org/10.1371/journal.pntd.0009042},
-  volume = {15},
-  year = {2021},
+  doi = {10.1371/journal.pntd.0009042}
 }
 
-@MastersThesis{mastersthesis,
-  author = {Haziq Jamil},
-  keywords = {Bradley-Terry models, football},
-  month = {7},
+@incollection{jamil2021bayesian,
+  author = {Jamil, Haziq and Bergsma, Wicher},
+  editor = {Abdul Karim, Samsul Ariffin},
+  title = {Bayesian variable selection for linear models using {I-priors}},
+  booktitle = {Theoretical, modelling and numerical simulations toward Industry 4.0},
+  publisher = {Springer Singapore},
+  year = {2021},
+  pages = {107--132},
+  doi = {10.1007/978-981-15-8987-4_8}
+}
+
+@misc{bergsma2020regression,
+  author = {Bergsma, Wicher and Jamil, Haziq},
+  title = {Regression modelling with {I-priors:} {With} applications to functional, multilevel, and longitudinal data},
+  howpublished = {arXiv},
+  year = {2020},
+  url = {https://arxiv.org/abs/2007.15766v3}
+}
+
+@misc{jamil2019iprior,
+  author = {Jamil, Haziq and Bergsma, Wicher},
+  title = {iprior: {An} {R} package for regression modelling using {I-priors}},
+  year = {2019},
+  eprint = {1912.01376},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.1912.01376}
+}
+
+@phdthesis{jamil2018regression,
+  author = {Jamil, Haziq},
+  title = {Regression modelling using priors depending on {Fisher} information covariance kernels {(I-priors)}},
+  school = {London School of Economics and Political Science},
+  year = {2018},
+  doi = {10.21953/lse.qq05sap697cp}
+}
+
+@mastersthesis{jamil2010analysis,
+  author = {Jamil, Haziq},
+  title = {Analysis of paired comparison data using {Bradley-Terry} models with applications to football data},
   school = {University of Warwick},
-  title = {Analysis of paired comparison data using Bradley-Terry models with applications to football data},
   year = {2010},
+  url = {https://haziqj.ml/files/publications/mastersthesis.pdf}
 }

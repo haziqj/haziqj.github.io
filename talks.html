@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.23">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Talks by Haziq Jamil on Bayesian SEM, INLA, pairwise likelihood, and more, with slides.">
+
+<title>Talks – Haziq Jamil</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./assets/img/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-076ecbd647e1f0418c5051713cd9b730.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-de28633a84d98f6c96361a415ea248f3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preload" href="assets/fonts/SourceSerif4-normal-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Haziq Jamil: news" href="https://haziqj.ml/news.xml">
+<script>
+// ----- Reveal buttons, copy buttons -----------------------------------------
+async function copyText(button, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "copied";
+  } catch (e) {
+    button.textContent = "select and copy";
+  }
+  setTimeout(() => (button.textContent = "copy"), 1500);
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-reveal]");
+  if (b) {
+    const el = document.getElementById(b.dataset.reveal);
+    if (!el) return;
+    el.hidden = !el.hidden;
+    b.setAttribute("aria-expanded", String(!el.hidden));
+  }
+  const c = e.target.closest("button.copy");
+  if (c) {
+    const target = c.nextElementSibling;
+    copyText(c, target.textContent.trim());
+  }
+  const t = e.target.closest("button.copy-text");
+  if (t) copyText(t, t.dataset.copy);
+});
+
+// ----- Figure video -------------------------------------------------------------
+// Readers who ask for reduced motion see the last frame (the poster) and can
+// start the video themselves.
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const v of document.querySelectorAll("video.figure-video")) {
+    v.removeAttribute("autoplay");
+    v.pause();
+    v.controls = true;
+  }
+});
+
+// ----- Email addresses --------------------------------------------------------
+// The HTML holds the address as "user [at] domain" with no mailto link, so that
+// harvesting bots do not find it. This joins it back into a working link and
+// fills the copy buttons that ask for it.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const a of document.querySelectorAll("a.email")) {
+    const address = a.dataset.user + "@" + a.dataset.domain;
+    a.href = "mailto:" + address;
+    a.textContent = address;
+    const b = a.nextElementSibling;
+    if (b && b.matches("button.copy-text")) b.dataset.copy = address;
+  }
+});
+
+// ----- Local citations ---------------------------------------------------------
+// A citation whose reference is listed on this page jumps to it, not to
+// publications.html.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const a of document.querySelectorAll("a.cite[data-ref]")) {
+    const id = a.dataset.ref;
+    if (document.querySelector(`ol.refs li#${CSS.escape(id)}`)) a.href = "#" + id;
+  }
+});
+
+// ----- Contents -------------------------------------------------------------------
+// Builds the table of contents of the home page from its section headings.
+// Where a printed contents would give page numbers, this one gives reading
+// times, counted from the words of each section at 230 words a minute.
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.getElementById("contents");
+  if (!nav) return;
+  const wpm = 230;
+  // Under a minute in steps of 10 s, otherwise in whole minutes
+  const readTime = (words) => {
+    const secs = (words / wpm) * 60;
+    return secs < 55 ? `${Math.max(10, Math.round(secs / 10) * 10)} s` : `${Math.round(secs / 60)} min`;
+  };
+  const sections = [...document.querySelectorAll("main section.level2")];
+  let total = 0;
+  const items = sections.map((sec) => {
+    const h = sec.querySelector("h2");
+    const num = h.querySelector(".header-section-number")?.textContent ??
+      h.querySelector(".appx-label")?.textContent.replace(/^Appendix\s+|\.$/g, "") ?? "";
+    const title = [...h.childNodes]
+      .filter((n) => !(n.classList && (n.classList.contains("header-section-number") ||
+        n.classList.contains("appx-label") || n.classList.contains("anchorjs-link"))))
+      .map((n) => n.textContent).join("").trim();
+    const words = (sec.innerText || "").split(/\s+/).filter(Boolean).length;
+    total += words;
+    return `<li><a href="#${sec.id}"><span class="contents-num">${num}</span>` +
+      `<span class="contents-title">${title}</span><span class="contents-leader"></span>` +
+      `<span class="contents-time">${readTime(words)}</span></a></li>`;
+  });
+  nav.innerHTML = `<p class="contents-head"><span class="label">Contents</span>` +
+    `<span class="contents-total">about ${Math.max(1, Math.round(total / wpm))} min in all</span></p>` +
+    `<ol>${items.join("")}</ol>`;
+});
+
+// ----- Citation previews ----------------------------------------------------
+// Hovering over or focusing an author-date citation (a.cite) shows its
+// reference. It is read from this page if the list is here, otherwise from
+// publications.html, fetched once. A failed fetch is tried again on the next
+// hover. Escape closes the preview.
+let refsDoc = null;
+let refsLoad = null;
+function loadRefs() {
+  refsLoad ??= fetch("publications.html")
+    .then((r) => {
+      if (!r.ok) throw new Error(`publications.html: ${r.status}`);
+      return r.text();
+    })
+    .then((html) => (refsDoc = new DOMParser().parseFromString(html, "text/html")))
+    .catch((err) => {
+      refsLoad = null;
+      throw err;
+    });
+  return refsLoad;
+}
+async function findRef(id) {
+  const sel = `ol.refs li#${CSS.escape(id)}`;
+  const here = document.querySelector(sel);
+  if (here) return here;
+  if (!refsDoc) await loadRefs();
+  return refsDoc.querySelector(sel);
+}
+
+let tip = null;  // the open preview
+let tipFor = null;  // the citation it belongs to
+let pending = 0;  // count of requests: a newer one cancels an older one
+let hideTimer = null;
+
+function hideTip() {
+  clearTimeout(hideTimer);
+  if (tipFor) tipFor.removeAttribute("aria-describedby");
+  if (tip) tip.remove();
+  tip = tipFor = null;
+}
+
+// Close after a short delay, so that the pointer can move into the preview
+function hideSoon() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => {
+    const keep = tip && (tip.matches(":hover") || tipFor.matches(":hover") || tipFor === document.activeElement);
+    if (!keep) hideTip();
+  }, 250);
+}
+
+function placeTip(a) {
+  const r = a.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
+  const vh = document.documentElement.clientHeight;
+  const left = Math.max(12, Math.min(r.left, vw - tip.offsetWidth - 12));
+  // Below the citation, or above it if it does not fit below
+  let top = r.bottom + 6;
+  if (top + tip.offsetHeight > vh - 6 && r.top - 6 - tip.offsetHeight >= 6) {
+    top = r.top - 6 - tip.offsetHeight;
+  }
+  tip.style.left = window.scrollX + left + "px";
+  tip.style.top = window.scrollY + top + "px";
+}
+
+async function showTip(a) {
+  if (a === tipFor) {
+    clearTimeout(hideTimer);
+    return;
+  }
+  const request = ++pending;
+  let li = null;
+  try {
+    li = await findRef(a.dataset.ref);
+  } catch (err) {
+    console.warn("Citation preview:", err);
+  }
+  // A newer request, or a pointer or focus that moved on, cancels this one
+  if (request !== pending || !li) return;
+  if (!a.matches(":hover") && a !== document.activeElement) return;
+  hideTip();
+  tip = document.createElement("div");
+  tip.className = "cite-tip";
+  tip.id = "cite-tip";
+  tip.setAttribute("role", "tooltip");
+  const clone = li.cloneNode(true);
+  clone.querySelectorAll(".reveal, button").forEach((n) => n.remove());
+  clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  tip.innerHTML = clone.innerHTML;
+  document.body.appendChild(tip);
+  tipFor = a;
+  a.setAttribute("aria-describedby", tip.id);
+  placeTip(a);
+}
+
+// Leaving a citation or the preview for anything but the other one
+function leave(e) {
+  const a = e.target.closest("a.cite");
+  const fromTip = tip && tip.contains(e.target);
+  if (!a && !fromTip) return;
+  const to = e.relatedTarget;
+  if (to && ((a && a.contains(to)) || (tip && tip.contains(to)))) return;
+  if (a && a !== tipFor) {
+    pending++;
+    return;
+  }
+  hideSoon();
+}
+
+document.addEventListener("mouseover", (e) => {
+  const a = e.target.closest("a.cite");
+  if (a) showTip(a);
+  else if (tip && tip.contains(e.target)) clearTimeout(hideTimer);
+});
+document.addEventListener("mouseout", leave);
+document.addEventListener("focusin", (e) => {
+  const a = e.target.closest("a.cite");
+  if (a) showTip(a);
+});
+document.addEventListener("focusout", leave);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && tip) {
+    pending++;
+    hideTip();
+  }
+});
+// Following a citation scrolls away from it
+document.addEventListener("click", (e) => {
+  if (e.target.closest("a.cite")) {
+    pending++;
+    hideTip();
+  }
+});
+
+// ----- Keyword filter on the References page --------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  const param = new URLSearchParams(location.search).get("kw");
+  const banner = document.querySelector(".kw-filter");
+  if (!param || !banner) return;
+  // The same slug as slug() in R/site.R, so that ?kw=INLA also works
+  const kw = param.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  let shown = 0;
+  document.querySelectorAll("ol.refs li").forEach((li) => {
+    const hit = (li.dataset.kw || "").split(" ").includes(kw);
+    li.hidden = !hit;
+    shown += hit;
+  });
+  document.querySelectorAll("section.level2").forEach((s) => {
+    s.hidden = !s.querySelector("ol.refs li:not([hidden])");
+  });
+  // Year links only for the years still shown
+  const jumps = document.querySelector("p.jumps");
+  if (jumps) {
+    const keep = [...jumps.querySelectorAll("a")].filter((a) => {
+      const s = document.getElementById(a.hash.slice(1));
+      return s && !s.hidden;
+    });
+    jumps.replaceChildren(...keep.flatMap((a, i) => (i ? [" · ", a] : [a])));
+    jumps.hidden = !keep.length;
+  }
+  let names = {};
+  try {
+    names = JSON.parse(banner.dataset.names || "{}");
+  } catch (err) {
+    console.warn("Keyword names:", err);
+  }
+  banner.querySelector("b").textContent = (names[kw] || kw.replace(/-/g, " ")) + ` (${shown})`;
+  banner.hidden = false;
+});
+</script>
+<link rel="canonical" href="https://haziqj.ml/talks.html">
+
+
+<meta property="og:title" content="Talks – Haziq Jamil">
+<meta property="og:description" content="Talks by Haziq Jamil on Bayesian SEM, INLA, pairwise likelihood, and more, with slides.">
+<meta property="og:image" content="https://haziqj.ml/assets/img/og-card.png">
+<meta property="og:site_name" content="Haziq Jamil">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Talks – Haziq Jamil">
+<meta name="twitter:description" content="Talks by Haziq Jamil on Bayesian SEM, INLA, pairwise likelihood, and more, with slides.">
+<meta name="twitter:image" content="https://haziqj.ml/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/img/logo.svg" alt="Haziq Jamil, home" class="navbar-logo light-content">
+    <img src="./assets/img/logo.svg" alt="Haziq Jamil, home" class="navbar-logo dark-content">
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./software.html"> 
+<span class="menu-text">Software</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./talks.html" aria-current="page"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./news.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./cv/index.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Talks</h1>
+<p class="subtitle lead">Talks, seminars, posters, workshops, and lectures, with slides where available.</p>
+</div>
+
+<div>
+  <div class="description">
+    Talks by Haziq Jamil on Bayesian SEM, INLA, pairwise likelihood, and more, with slides.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="section" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section">2027</h2>
+<ol class="news">
+<li id="talk-psychoco27">
+<time datetime="2027-02-04">Feb 2027</time>
+<div>
+<span class="soon">upcoming</span> Approximate Bayesian inference beyond structural equation models. <i>Psychoco 2027, Maastricht University, Maastricht, Netherlands</i>.
+</div>
+</li>
+</ol>
+</section>
+<section id="section-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-1">2026</h2>
+<ol class="news">
+<li id="talk-cmstat26">
+<time datetime="2026-12-12">Dec 2026</time>
+<div>
+<span class="soon">upcoming</span> Approximate Bayesian inference for structural equation models. <i>CFE-CMStatistics 2026, HTW Berlin, Berlin, Germany (online)</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/cmstat26/" aria-label="slides for Approximate Bayesian inference for structural equation models, CFE-CMStatistics 2026, Dec 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-kaust-stat26">
+<time datetime="2026-11-03">Nov 2026</time>
+<div>
+Advancing scalable Bayesian methods for latent variable modelling. <i>KAUST Statistics Research Day, KAUST, Thuwal, Saudi Arabia</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/kaust-stat26/" aria-label="slides for Advancing scalable Bayesian methods for latent variable modelling, KAUST Statistics Research Day, Nov 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-cemo-oct26">
+<time datetime="2026-10-20">Oct 2026</time>
+<div>
+Approximate Bayesian inference for structural equation models (SEM): The INLA approach. <i>Centre for Educational Measurement (CEMO) seminar, University of Oslo, Oslo, Norway</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/cemo-oct26/" aria-label="slides for Approximate Bayesian inference for structural equation models (SEM): The INLA approach, Centre for Educational Measurement (CEMO) seminar, Oct 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-kaust-gradsem">
+<time datetime="2026-10-08">Oct 2026</time>
+<div>
+Approximate Bayesian inference for structural equation models. <i>KAUST Graduate Seminar, KAUST, Thuwal, Saudi Arabia</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/kaust-gradsem/" aria-label="slides for Approximate Bayesian inference for structural equation models, KAUST Graduate Seminar, Oct 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-imps26">
+<time datetime="2026-07-22">Jul 2026</time>
+<div>
+Approximate Bayesian inference for structural equation models (SEM): The INLA approach. <i>International Meeting of the Psychometric Society (IMPS) 2026, Yonsei University, Seoul, South Korea</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/imps26/" aria-label="slides for Approximate Bayesian inference for structural equation models (SEM): The INLA approach, International Meeting of the Psychometric Society (IMPS) 2026, Jul 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-uitm-calculus-2026">
+<time datetime="2026-06-13">Jun 2026</time>
+<div>
+Calculus: Differentiation and its application. <i>Collaborative Teaching (MAT183), Universiti Teknologi MARA (UiTM) Sarawak Branch, Malaysia (online)</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/uitm-calculus/" aria-label="slides for Calculus: Differentiation and its application, Collaborative Teaching (MAT183), Jun 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-fudan-may26">
+<time datetime="2026-05-14">May 2026</time>
+<div>
+Approximate Bayesian inference for structural equation models: The INLA approach. <i>School of Public Health Seminar, Fudan University, Shanghai, China</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/fudan-may26/" aria-label="slides for Approximate Bayesian inference for structural equation models: The INLA approach, School of Public Health Seminar, May 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-uinmataram-apr26">
+<time datetime="2026-04-23">Apr 2026</time>
+<div>
+An introduction to item response theory (IRT) models. <i>International Guest Lecture, Mathematics Education Programme, Universitas Islam Negeri (UIN) Mataram, Mataram, Indonesia (online)</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/uinmataram-apr26/" aria-label="slides for An introduction to item response theory (IRT) models, International Guest Lecture, Mathematics Education Programme, Apr 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-inla-sem-psycoco-2026">
+<time datetime="2026-02-05">Feb 2026</time>
+<div>
+Approximate Bayesian inference for structural equation models. <i>Psychoco 2026, University of Padua, Padua, Italy</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/psychoco/26/" aria-label="slides for Approximate Bayesian inference for structural equation models, Psychoco 2026, Feb 2026">slides</a></span>
+</div>
+</li>
+<li id="talk-inla-sem-lse-feb26">
+<time datetime="2026-02-02">Feb 2026</time>
+<div>
+Approximate Bayesian inference for structural equation models (SEM): The INLA approach. <i>Social Statistics Seminar, LSE, London, United Kingdom</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/lse-feb26/" aria-label="slides for Approximate Bayesian inference for structural equation models (SEM): The INLA approach, Social Statistics Seminar, Feb 2026">slides</a></span>
+</div>
+</li>
+</ol>
+</section>
+<section id="section-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-2">2025</h2>
+<ol class="news">
+<li id="talk-bias-reduced-sem-kaust-oct25">
+<time datetime="2025-10-16">Oct 2025</time>
+<div>
+Bias-reduced estimation of structural equation models. <i>KAUST Graduate Seminar, KAUST, Thuwal, Saudi Arabia</i>.
+</div>
+</li>
+<li id="talk-uitm-calculus">
+<time datetime="2025-06-14">Jun 2025</time>
+<div>
+Calculus: Differentiation and its application. <i>Collaborative Teaching (MAT183), Universiti Teknologi MARA (UiTM) Sarawak Branch, Malaysia (online)</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/uitm-calculus/index2025.html" aria-label="slides for Calculus: Differentiation and its application, Collaborative Teaching (MAT183), Jun 2025">slides</a></span>
+</div>
+</li>
+<li id="talk-bruneir-aiti">
+<time datetime="2025-05-21">May 2025</time>
+<div>
+R for data science. <i>AITI Seminar Talk, Authority for Info-communications Technology Industry (AITI), Brunei</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/aiti-talk/presentation/" aria-label="slides for R for data science, AITI Seminar Talk, May 2025">slides</a><a class="tag" href="https://github.com/haziqj/aiti-talk" aria-label="code for R for data science, AITI Seminar Talk, May 2025">code</a></span>
+</div>
+</li>
+</ol>
+</section>
+<section id="section-3" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-3">2024</h2>
+<ol class="news">
+<li id="talk-kaust-stat24">
+<time datetime="2024-11-18">Nov 2024</time>
+<div>
+Leveraging INLA for estimating Bayesian latent variable models. <i>STAT Workshop 2024, KAUST, Thuwal, Saudi Arabia</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/kaust-stat24/" aria-label="slides for Leveraging INLA for estimating Bayesian latent variable models, STAT Workshop 2024, Nov 2024">slides</a></span>
+</div>
+</li>
+<li id="talk-plgof-nus-oct24">
+<time datetime="2024-10-18">Oct 2024</time>
+<div>
+Weighted pairwise likelihood and limited information goodness-of-fit tests for binary factor models. <i>Department of Statistics and Data Science Seminar, NUS, Singapore</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/plgof-nus/" aria-label="slides for Weighted pairwise likelihood and limited information goodness-of-fit tests for binary factor models, Department of Statistics and Data Science Seminar, Oct 2024">slides</a></span>
+</div>
+</li>
+<li id="talk-irt-ubd">
+<time datetime="2024-09-04">Sep 2024</time>
+<div>
+Item response theory (IRT) models: Reducing bias in small samples. <i>FOS Mathematics Departmental Seminar, Universiti Brunei Darussalam, Brunei</i>. <span class="tags"><a class="tag" href="files/talks/irt-ubd/fos_seminar.pdf" aria-label="slides for Item response theory (IRT) models: Reducing bias in small samples, FOS Mathematics Departmental Seminar, Sep 2024">slides</a></span>
+</div>
+</li>
+<li id="talk-irt-bias-imps24">
+<time datetime="2024-07-19">Jul 2024</time>
+<div>
+Empirical bias-reducing adjustments for item response theory (IRT) models. <i>International Meeting of the Psychometric Society (IMPS) 2024, Prague University of Economics and Business, Prague, Czech Republic</i>. <span class="tags"><a class="tag" href="files/talks/irt-bias-imps24/IMPS_2024_Friday_RB209_Jamil.pdf" aria-label="slides for Empirical bias-reducing adjustments for item response theory (IRT) models, International Meeting of the Psychometric Society (IMPS) 2024, Jul 2024">slides</a></span>
+</div>
+</li>
+<li id="talk-plgof-gent-apr24">
+<time datetime="2024-04-15">Apr 2024</time>
+<div>
+Weighted pairwise likelihood and limited information goodness-of-fit tests for binary factor models. <i>Adolphe Quetelet Seminar Series, Ghent University, Ghent, Belgium</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/plgof-gent/" aria-label="slides for Weighted pairwise likelihood and limited information goodness-of-fit tests for binary factor models, Adolphe Quetelet Seminar Series, Apr 2024">slides</a></span>
+</div>
+</li>
+<li id="talk-bruneir-spatial-mar24">
+<time datetime="2024-03-09">Mar 2024</time>
+<div>
+Analysing spatial data using R. <i>Brunei R User Group Meetup, UBD Startup Centre, Brunei</i>.
+</div>
+</li>
+</ol>
+</section>
+<section id="section-4" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-4">2023</h2>
+<ol class="news">
+<li id="talk-lse-rms-oct23">
+<time datetime="2023-10-26">Oct 2023</time>
+<div>
+Spatio-temporal modelling of property prices in Brunei Darussalam. <i>Social Statistics Seminar, LSE, London, United Kingdom</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/lse-rms-oct23/" aria-label="slides for Spatio-temporal modelling of property prices in Brunei Darussalam, Social Statistics Seminar, Oct 2023">slides</a></span>
+</div>
+</li>
+<li id="talk-gof-ubd">
+<time datetime="2023-08-09">Aug 2023</time>
+<div>
+Pairwise likelihood goodness of fit tests for binary factor models. <i>Mathematical Science Departmental Seminar, Universiti Brunei Darussalam, Brunei</i>. <span class="tags"><a class="tag" href="https://haziqj.ml/lavaan.bingof/" aria-label="code for Pairwise likelihood goodness of fit tests for binary factor models, Mathematical Science Departmental Seminar, Aug 2023">code</a></span>
+</div>
+</li>
+<li id="talk-gof-imps23">
+<time datetime="2023-07-27">Jul 2023</time>
+<div>
+Pairwise likelihood goodness of fit tests for binary factor models. <i>International Meeting of the Psychometric Society (IMPS) 2023, University of Maryland, College Park, MD, United States</i>. <span class="tags"><a class="tag" href="files/talks/gof-imps23/July27-415p-Jamil.pdf" aria-label="slides for Pairwise likelihood goodness of fit tests for binary factor models, International Meeting of the Psychometric Society (IMPS) 2023, Jul 2023">slides</a><a class="tag" href="https://haziqj.ml/lavaan.bingof/" aria-label="code for Pairwise likelihood goodness of fit tests for binary factor models, International Meeting of the Psychometric Society (IMPS) 2023, Jul 2023">code</a></span>
+</div>
+</li>
+</ol>
+</section>
+<section id="section-5" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-5">2022</h2>
+<ol class="news">
+<li id="talk-latex-tlc-nov22">
+<time datetime="2022-11-23">Nov 2022</time>
+<div>
+Quality typography in teaching material: An interactive introduction to LaTeX. <i>Teaching and Learning Centre Workshop, Universiti Brunei Darussalam, Brunei</i>.
+</div>
+</li>
+<li id="talk-nus-iprior">
+<time datetime="2022-11-16">Nov 2022</time>
+<div>
+Regression modelling using I-priors. <i>Department of Statistics and Data Science Seminar, NUS, Singapore</i>. <span class="tags"><a class="tag" href="files/talks/nus-iprior/nus-iprior.pdf" aria-label="slides for Regression modelling using I-priors, Department of Statistics and Data Science Seminar, Nov 2022">slides</a></span>
+</div>
+</li>
+<li id="talk-iprior-imps-2">
+<time datetime="2022-07-15">Jul 2022</time>
+<div>
+Selecting interaction effects in additive models using I-priors. <i>International Meeting of the Psychometric Society (IMPS) 2022, University of Bologna, Bologna, Italy</i>.
+</div>
+</li>
+</ol>
+</section>
+<section id="section-6" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-6">2021</h2>
+<ol class="news">
+<li id="talk-mindef-scholar">
+<time datetime="2021-11-14">Nov 2021</time>
+<div>
+Life after MINDEF. <i>MINDEF Scholars Sharing Session, Online</i>.
+</div>
+</li>
+</ol>
+</section>
+<section id="section-7" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-7">2020</h2>
+<ol class="news">
+<li id="talk-sem-dropout-iada">
+<time datetime="2020-11-19">Nov 2020</time>
+<div>
+A latent variable model for maximal performance testing with dropouts for military applications. <i>Institute of Applied Data Analysis (IADA) Seminar, Universiti Brunei Darussalam, Brunei</i>.
+</div>
+</li>
+<li id="talk-buraq-lse">
+<time datetime="2020-05-28">May 2020</time>
+<div>
+Investigating the effect of load carriage on soldiers’ performances using structural equation models. <i>LSE Social Statistics Group Meetings, LSE, London, United Kingdom (online)</i>.
+</div>
+</li>
+</ol>
+</section>
+<section id="section-8" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-8">2019</h2>
+<ol class="news">
+<li id="talk-sbe-bvs">
+<time datetime="2019-11-13">Nov 2019</time>
+<div>
+Bayesian variable selection for linear models. <i>UBDSBE Seminar, Universiti Brunei Darussalam, Brunei</i>. <span class="tags"><a class="tag" href="files/talks/sbe-bvs/sbe-bvs-slides.pdf" aria-label="slides for Bayesian variable selection for linear models, UBDSBE Seminar, Nov 2019">slides</a></span>
+</div>
+</li>
+<li id="talk-cstrad-demography">
+<time datetime="2019-01-25">Jan 2019</time>
+<div>
+Misconceptions in demography. <i>CSTRAD Sharing Session, Ministry of Defence, Brunei</i>.
+</div>
+</li>
+</ol>
+</section>
+<section id="section-9" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-9">2018</h2>
+<ol class="news">
+<li id="talk-ubd-bgtvi">
+<time datetime="2018-12-04">Dec 2018</time>
+<div>
+A brief guide to variational inference. <i>FOS Research Seminar, Universiti Brunei Darussalam, Brunei</i>. <span class="tags"><a class="tag" href="files/talks/ubd-bgtvi/ubd-bgtvi-slides.pdf" aria-label="slides for A brief guide to variational inference, FOS Research Seminar, Dec 2018">slides</a></span>
+</div>
+</li>
+<li id="talk-iprobit-poster">
+<time datetime="2018-03-27">Mar 2018</time>
+<div>
+Binary and multinomial regression using Fisher information covariance kernels (I-priors). <i>Inaugural Workshop on Data Science Theory and Practice, LSE, London, United Kingdom</i>. <span class="badge">poster</span> <span class="tags"><a class="tag" href="files/talks/iprobit-poster/iprobit-poster.pdf" aria-label="poster for Binary and multinomial regression using Fisher information covariance kernels (I-priors), Inaugural Workshop on Data Science Theory and Practice, Mar 2018">poster</a><a class="tag" href="https://github.com/haziqj/iprobit-poster" aria-label="code for Binary and multinomial regression using Fisher information covariance kernels (I-priors), Inaugural Workshop on Data Science Theory and Practice, Mar 2018">code</a></span>
+</div>
+</li>
+<li id="talk-soc-stat-bgtvi">
+<time datetime="2018-02-01">Feb 2018</time>
+<div>
+A beginner’s guide to variational inference. <i>LSE Social Statistics Group Meetings, LSE, London, United Kingdom</i>. <span class="tags"><a class="tag" href="files/talks/soc-stat-bgtvi/soc-stat-meet-bgtvi-handout.pdf" aria-label="slides for A beginner's guide to variational inference, LSE Social Statistics Group Meetings, Feb 2018">slides</a><a class="tag" href="https://github.com/haziqj/soc-stat-meet-bgtvi" aria-label="code for A beginner's guide to variational inference, LSE Social Statistics Group Meetings, Feb 2018">code</a></span>
+</div>
+</li>
+</ol>
+</section>
+<section id="section-10" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-10">2017</h2>
+<ol class="news">
+<li id="talk-turing-dsg-dec17">
+<time datetime="2017-12-01">Dec 2017</time>
+<div>
+Can data science help identify potential drivers of extremism? <i>Turing Data Study Group, The Alan Turing Institute, London, United Kingdom</i>. <span class="badge">poster</span>
+</div>
+</li>
+<li id="talk-iprior-imps">
+<time datetime="2017-07-18">Jul 2017</time>
+<div>
+Regression modelling with I-priors. <i>International Meeting of the Psychometric Society (IMPS) 2017, University of Zürich, Zürich, Switzerland</i>. <span class="badge">poster</span>
+</div>
+</li>
+<li id="talk-binary-probit-iprior">
+<time datetime="2017-05-08">May 2017</time>
+<div>
+Binary probit regression with I-priors. <i>LSE Department of Statistics PhD Presentation Event, LSE, London, United Kingdom</i>. <span class="tags"><a class="tag" href="https://phd3.haziqj.ml/phd-presentation-3-handout.pdf" aria-label="slides for Binary probit regression with I-priors, LSE Department of Statistics PhD Presentation Event, May 2017">slides</a><a class="tag" href="https://github.com/haziqj/phd-presentation-3" aria-label="code for Binary probit regression with I-priors, LSE Department of Statistics PhD Presentation Event, May 2017">code</a></span>
+</div>
+</li>
+</ol>
+</section>
+<section id="section-11" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-11">2016</h2>
+<ol class="news">
+<li id="talk-rkhs-hmc">
+<time datetime="2016-11-03">Nov 2016</time>
+<div>
+I-priors in Bayesian variable selection: From reproducing kernel Hilbert spaces to Hamiltonian Monte Carlo. <i>LSE Social Statistics Group Meetings, LSE, London, United Kingdom</i>. <span class="tags"><a class="tag" href="files/talks/rkhs-hmc/soc-stat-meet-handout.pdf" aria-label="slides for I-priors in Bayesian variable selection: From reproducing kernel Hilbert spaces to Hamiltonian Monte Carlo, LSE Social Statistics Group Meetings, Nov 2016">slides</a><a class="tag" href="https://github.com/haziqj/soc-stat-meet" aria-label="code for I-priors in Bayesian variable selection: From reproducing kernel Hilbert spaces to Hamiltonian Monte Carlo, LSE Social Statistics Group Meetings, Nov 2016">code</a></span>
+</div>
+</li>
+</ol>
+</section>
+<section id="section-12" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-12">2015</h2>
+<ol class="news">
+<li id="talk-bvs-two-stage">
+<time datetime="2015-11-18">Nov 2015</time>
+<div>
+Two-stage Bayesian variable selection for linear models using I-priors. <i>LSE Statistics Department’s Postgraduate Research Seminar, LSE, London, United Kingdom</i>. <span class="tags"><a class="tag" href="files/talks/bvs-two-stage/bvs-two-stage-slides.pdf" aria-label="slides for Two-stage Bayesian variable selection for linear models using I-priors, LSE Statistics Department's Postgraduate Research Seminar, Nov 2015">slides</a></span>
+</div>
+</li>
+<li id="talk-iprior-phd-presentation">
+<time datetime="2015-05-19">May 2015</time>
+<div>
+Regression modelling using I-priors. <i>LSE Department of Statistics PhD Presentation Event, LSE, London, United Kingdom</i>. <span class="tags"><a class="tag" href="files/talks/iprior-phd-presentation/iprior-phd-presentation-slides.pdf" aria-label="slides for Regression modelling using I-priors, LSE Department of Statistics PhD Presentation Event, May 2015">slides</a></span>
+</div>
+</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/haziqj\.ml");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Typeset in Source Serif 4 with <a href="https://quarto.org">Quarto</a> · © 2026 Haziq Jamil</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
