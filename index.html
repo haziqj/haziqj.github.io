@@ -126,15 +126,31 @@ document.addEventListener("click", (e) => {
 });
 
 // ----- Figure video -------------------------------------------------------------
+// The video has preload="none", so nothing downloads until it plays. It plays
+// when half of it is on screen and pauses when it leaves, so readers who never
+// scroll to it do not download it and the race starts while they watch.
 // Readers who ask for reduced motion see the last frame (the poster) and can
-// start the video themselves.
+// start the video themselves. If the browser refuses to play (for example in
+// Low Power Mode on iOS), the controls appear instead.
 document.addEventListener("DOMContentLoaded", () => {
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  for (const v of document.querySelectorAll("video.figure-video")) {
-    v.removeAttribute("autoplay");
-    v.pause();
-    v.controls = true;
+  const videos = document.querySelectorAll("video.figure-video");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play = (v) => v.play().catch(() => (v.controls = true));
+  if (reduce) {
+    videos.forEach((v) => (v.controls = true));
+    return;
   }
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach(play);
+    return;
+  }
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) play(e.target);
+      else e.target.pause();
+    }
+  }, { threshold: 0.5 });
+  videos.forEach((v) => seen.observe(v));
 });
 
 // ----- Email addresses --------------------------------------------------------
@@ -517,7 +533,7 @@ Received October 2018 (PhD) · Accepted August 2025 (KAUST) · <button type="but
 </div>
 <div class="quarto-figure anchored" id="figure-2">
 <figure class="figure">
-<video class="figure-video" autoplay="" muted="" loop="" playsinline="" preload="auto" width="1520" height="880" poster="assets/img/figure-1-race.png" aria-label="Animation: INLAvaan fits six posterior densities in a third of a second while MCMC is still warming up. MCMC histograms then fill in under the INLAvaan curves."><source src="assets/img/figure-1-race.mp4" type="video/mp4"></video><img class="print-only img-fluid figure-img" src="assets/img/figure-1-race.png" width="1520" height="880" alt="Six density plots in which the INLAvaan curve lies on top of the MCMC histogram.">
+<video class="figure-video" muted="" loop="" playsinline="" preload="none" width="1520" height="880" poster="assets/img/figure-1-race.png" aria-label="Animation: INLAvaan fits six posterior densities in a third of a second while MCMC is still warming up. MCMC histograms then fill in under the INLAvaan curves."><source src="assets/img/figure-1-race.webm" type="video/webm; codecs=&quot;av01.0.08M.08&quot;"><source src="assets/img/figure-1-race.mp4" type="video/mp4"></video><img class="print-only img-fluid figure-img" src="assets/img/figure-1-race.png" width="1520" height="880" alt="Six density plots in which the INLAvaan curve lies on top of the MCMC histogram.">
 <figcaption><span class="label">Figure 2.</span> INLAvaan (red) and MCMC (grey) fit the Political Democracy model (<a class="cite-ext" href="https://doi.org/10.1002/9781118619179">Bollen, 1989</a>), shown for six of its 30 parameters. INLAvaan finishes in 0.33 s, while MCMC is still warming up; MCMC takes 11.3 s for 30,000 draws. Across all 30 parameters the two posteriors agree to at least 98.1%. The clock shows real time, and playback slows down while INLAvaan works.</figcaption>
 </figure>
 </div>

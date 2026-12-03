@@ -91,15 +91,31 @@ document.addEventListener("click", (e) => {
 });
 
 // ----- Figure video -------------------------------------------------------------
+// The video has preload="none", so nothing downloads until it plays. It plays
+// when half of it is on screen and pauses when it leaves, so readers who never
+// scroll to it do not download it and the race starts while they watch.
 // Readers who ask for reduced motion see the last frame (the poster) and can
-// start the video themselves.
+// start the video themselves. If the browser refuses to play (for example in
+// Low Power Mode on iOS), the controls appear instead.
 document.addEventListener("DOMContentLoaded", () => {
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  for (const v of document.querySelectorAll("video.figure-video")) {
-    v.removeAttribute("autoplay");
-    v.pause();
-    v.controls = true;
+  const videos = document.querySelectorAll("video.figure-video");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play = (v) => v.play().catch(() => (v.controls = true));
+  if (reduce) {
+    videos.forEach((v) => (v.controls = true));
+    return;
   }
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach(play);
+    return;
+  }
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) play(e.target);
+      else e.target.pause();
+    }
+  }, { threshold: 0.5 });
+  videos.forEach((v) => seen.observe(v));
 });
 
 // ----- Email addresses --------------------------------------------------------
