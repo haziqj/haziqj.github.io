@@ -524,36 +524,15 @@ copy
 }</pre>
 </div>
 </li>
-<li id="jamil-2026-approximate" data-kw="latent-variable-models structural-equation-models bayesian-computation inla">
-<span class="apa"><b>Jamil, H.</b>, &amp; Rue, H. (2026a). <i>Approximate Bayesian inference for structural equation models using integrated nested Laplace approximations</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2603.25690">https://doi.org/10.48550/arXiv.2603.25690</a></span> <span class="tags"><a class="tag" href="https://doi.org/10.48550/arXiv.2603.25690" aria-label="preprint of Jamil &amp; Rue, 2026a">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-2026-approximate" aria-expanded="false" aria-controls="abs-jamil-2026-approximate" aria-label="abstract of Jamil &amp; Rue, 2026a">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-2026-approximate" aria-expanded="false" aria-controls="bib-jamil-2026-approximate" aria-label="bib of Jamil &amp; Rue, 2026a">bib</button></span>
-<div id="abs-jamil-2026-approximate" class="reveal" hidden="">
-<p>
-Markov chain Monte Carlo (MCMC) methods remain the mainstay of Bayesian estimation of structural equation models (SEM), though they often incur a high computational cost. We present a bespoke approximate Bayesian approach to SEM, drawing on ideas from the integrated nested Laplace approximation (INLA; Rue et al., 2009, J. R. Stat. Soc., B: Stat. Methodol.) framework. After analytically integrating out the latent variables, we implement a simplified Laplace approximation that profiles the posterior using an efficient gradient-based volume correction, allowing for parametric skew-normal estimation of the marginals. A variational Bayes correction further refines the centre of the joint Gaussian approximation; marginal profiling implicitly recovers the same location correction to leading order. Essential quantities, including factor scores and model-fit indices, are obtained via a Gaussian copula sampling scheme. On a benchmark SEM, inference completes in seconds with close agreement to MCMC. A simulation study stresses the approximation along sample size, identification, boundary proximity, and model dimension. Accuracy remains high across the examined sample sizes and model dimensions, with degradation concentrated in weakly identified settings and in the lower tails of variances near the zero boundary.
-</p>
-</div>
-<div id="bib-jamil-2026-approximate" class="reveal" hidden="">
-<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil &amp; Rue, 2026a">
-copy
-</button>
-<pre>@misc{jamil2026approximate,
-  author = {Jamil, Haziq and Rue, Håvard},
-  title = {Approximate {Bayesian} inference for structural equation models using integrated nested {Laplace} approximations},
-  year = {2026},
-  eprint = {2603.25690},
-  archiveprefix = {arXiv},
-  doi = {10.48550/arXiv.2603.25690}
-}</pre>
-</div>
-</li>
 <li id="jamil-2026-inlavaan" data-kw="latent-variable-models structural-equation-models bayesian-computation inla">
-<span class="apa"><b>Jamil, H.</b>, &amp; Rue, H. (2026b). <i>Implementation and workflows for INLA-based approximate Bayesian structural equation modelling</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2604.00671">https://doi.org/10.48550/arXiv.2604.00671</a></span> <span class="tags"><a class="tag" href="https://doi.org/10.48550/arXiv.2604.00671" aria-label="preprint of Jamil &amp; Rue, 2026b">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-2026-inlavaan" aria-expanded="false" aria-controls="abs-jamil-2026-inlavaan" aria-label="abstract of Jamil &amp; Rue, 2026b">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-2026-inlavaan" aria-expanded="false" aria-controls="bib-jamil-2026-inlavaan" aria-label="bib of Jamil &amp; Rue, 2026b">bib</button></span>
+<span class="apa"><b>Jamil, H.</b>, &amp; Rue, H. (2026). <i>Implementation and workflows for INLA-based approximate Bayesian structural equation modelling</i> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2604.00671">https://doi.org/10.48550/arXiv.2604.00671</a></span> <span class="tags"><a class="tag" href="https://doi.org/10.48550/arXiv.2604.00671" aria-label="preprint of Jamil &amp; Rue, 2026">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-2026-inlavaan" aria-expanded="false" aria-controls="abs-jamil-2026-inlavaan" aria-label="abstract of Jamil &amp; Rue, 2026">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-2026-inlavaan" aria-expanded="false" aria-controls="bib-jamil-2026-inlavaan" aria-label="bib of Jamil &amp; Rue, 2026">bib</button></span>
 <div id="abs-jamil-2026-inlavaan" class="reveal" hidden="">
 <p>
 Bayesian structural equation modelling (BSEM) offers many advantages such as principled uncertainty quantification, small-sample regularisation, and flexible model specification. However, the Markov chain Monte Carlo (MCMC) methods on which it relies can be slow for the iterative cycle of specification, criticism, and refinement that careful psychometric practice demands. We present INLAvaan, an R package for fast, approximate Bayesian SEM built around the Integrated Nested Laplace Approximation (INLA) framework for structural equation models developed by Jamil and Rue (2026, arXiv:2603.25690). This paper serves as a companion manuscript that describes the architectural decisions and computational strategies underlying the package. Two substantive applications – a 256-parameter bifactor circumplex model and a multilevel mediation model with full-information missing-data handling – demonstrate how INLAvaan makes the iterative Bayesian workflow feasible in applied psychometric work.
 </p>
 </div>
 <div id="bib-jamil-2026-inlavaan" class="reveal" hidden="">
-<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil &amp; Rue, 2026b">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil &amp; Rue, 2026">
 copy
 </button>
 <pre>@misc{jamil2026implementation,
@@ -563,6 +542,27 @@ copy
   eprint = {2604.00671},
   archiveprefix = {arXiv},
   doi = {10.48550/arXiv.2604.00671}
+}</pre>
+</div>
+</li>
+<li id="jamil-2026-approximate" data-kw="latent-variable-models structural-equation-models bayesian-computation inla">
+<span class="apa"><b>Jamil, H.</b>, &amp; Rue, H. (in press). Approximate Bayesian inference for structural equation models using integrated nested Laplace approximations. <i>Psychometrika</i>. <a href="https://doi.org/10.48550/arXiv.2603.25690">https://doi.org/10.48550/arXiv.2603.25690</a></span> <span class="tags"><a class="tag" href="https://doi.org/10.48550/arXiv.2603.25690" aria-label="preprint of Jamil &amp; Rue, in press">preprint</a><button type="button" class="tag" data-reveal="abs-jamil-2026-approximate" aria-expanded="false" aria-controls="abs-jamil-2026-approximate" aria-label="abstract of Jamil &amp; Rue, in press">abstract</button><button type="button" class="tag" data-reveal="bib-jamil-2026-approximate" aria-expanded="false" aria-controls="bib-jamil-2026-approximate" aria-label="bib of Jamil &amp; Rue, in press">bib</button></span>
+<div id="abs-jamil-2026-approximate" class="reveal" hidden="">
+<p>
+Markov chain Monte Carlo (MCMC) methods remain the mainstay of Bayesian estimation of structural equation models (SEM), though they often incur a high computational cost. We present a bespoke approximate Bayesian approach to SEM, drawing on ideas from the integrated nested Laplace approximation (INLA; Rue et al., 2009, J. R. Stat. Soc., B: Stat. Methodol.) framework. After analytically integrating out the latent variables, we implement a simplified Laplace approximation that profiles the posterior using an efficient gradient-based volume correction, allowing for parametric skew-normal estimation of the marginals. A variational Bayes correction further refines the centre of the joint Gaussian approximation; marginal profiling implicitly recovers the same location correction to leading order. Essential quantities, including factor scores and model-fit indices, are obtained via a Gaussian copula sampling scheme. On a benchmark SEM, inference completes in seconds with close agreement to MCMC. A simulation study stresses the approximation along sample size, identification, boundary proximity, and model dimension. Accuracy remains high across the examined sample sizes and model dimensions, with degradation concentrated in weakly identified settings and in the lower tails of variances near the zero boundary.
+</p>
+</div>
+<div id="bib-jamil-2026-approximate" class="reveal" hidden="">
+<button type="button" class="tag copy" aria-live="polite" aria-label="copy BibTeX of Jamil &amp; Rue, in press">
+copy
+</button>
+<pre>@article{jamilapproximate,
+  author = {Jamil, Haziq and Rue, Håvard},
+  title = {Approximate {Bayesian} inference for structural equation models using integrated nested {Laplace} approximations},
+  journal = {Psychometrika},
+  eprint = {2603.25690},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2603.25690}
 }</pre>
 </div>
 </li>
